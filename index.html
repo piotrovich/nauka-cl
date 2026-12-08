@@ -20,102 +20,84 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --orbita:#0B1D3A; --senal:#2F6FED; --cielo:#85B7EB; --zarya:#F2A33A; --niebla:#F1EFE8; --grafito:#2C2C2A;
-  --noche:#050B18; --noche-2:#081226; --tinta:#EEF4FC; --tenue:rgba(190,212,240,.66); --linea:rgba(133,183,235,.14);
+  --orbita:#0B1D3A; --senal:#2F6FED; --cielo:#85B7EB; --zarya:#F2A33A; --niebla:#F1EFE8;
+  --noche:#050B18; --noche-2:#081226; --tinta:#EEF4FC; --tenue:rgba(190,212,240,.7); --linea:rgba(133,183,235,.16);
   --sans:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace; --serif:"Instrument Serif",Georgia,serif;
-  --ancho:1240px; --suave:cubic-bezier(.2,.7,.1,1);
+  --margen:clamp(22px,4.4vw,72px); --suave:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--noche);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--noche);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p{margin:0}
-h1,h2{font-weight:500;letter-spacing:-.042em;line-height:.98;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
 p{text-wrap:pretty}
-em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
-.c{width:min(var(--ancho),100% - 64px);margin-inline:auto}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.punto{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--zarya);box-shadow:0 0 0 0 rgba(242,163,58,.6);animation:pulso 2.4s infinite}
-@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(242,163,58,.55)}70%,100%{box-shadow:0 0 0 9px rgba(242,163,58,0)}}
-:focus-visible{outline:2px solid var(--cielo);outline-offset:3px;border-radius:6px}
-.grano{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.c{padding-inline:var(--margen)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.acento{color:var(--zarya)}
+:focus-visible{outline:2px solid var(--cielo);outline-offset:3px}
+.grano{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 
-/* Botones */
-.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:16px;letter-spacing:-.01em;transition:transform .35s var(--suave),background .3s,box-shadow .3s,border-color .3s;will-change:transform}
-.btn svg{transition:transform .35s var(--suave)}
-.btn:hover svg{transform:translateX(4px)}
-.btn-1{background:#fff;color:var(--orbita);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 10px 50px -8px rgba(47,111,237,.9),inset 0 -3px 8px rgba(11,29,58,.12)}
-.btn-1:hover{box-shadow:0 0 0 1px #fff,0 14px 70px -6px rgba(47,111,237,1),inset 0 -3px 8px rgba(11,29,58,.12)}
-.btn-2{color:var(--tinta);border:1px solid rgba(133,183,235,.28);background:rgba(133,183,235,.05);backdrop-filter:blur(8px)}
-.btn-2:hover{border-color:rgba(133,183,235,.6);background:rgba(133,183,235,.1)}
-.btn-3{background:var(--senal);color:#fff;box-shadow:0 10px 40px -10px rgba(47,111,237,.8)}
-.btn-3:hover{background:#3b7af5}
+/* Botón de borde */
+.borde{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;border:1px solid currentColor;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;background:none;color:inherit;cursor:pointer;transition:background .3s,color .3s}
+.borde:hover{background:var(--tinta);color:var(--noche);border-color:var(--tinta)}
+.borde svg{transition:transform .35s var(--suave)}
+.borde:hover svg{transform:translateX(4px)}
 
 /* Navegación */
-.nav{position:fixed;top:18px;left:50%;z-index:50;transform:translateX(-50%);display:flex;align-items:center;gap:34px;height:60px;padding:0 10px 0 22px;border-radius:999px;border:1px solid rgba(133,183,235,.16);background:rgba(6,14,30,.5);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);transition:background .4s,box-shadow .4s;white-space:nowrap}
-.nav.baja{background:rgba(6,14,30,.82);box-shadow:0 18px 50px -20px rgba(0,0,0,.7)}
-.nav .marca{display:flex;align-items:center;gap:9px}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding-inline:var(--margen);transition:background .4s,height .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.baja{height:64px;background:rgba(5,11,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linea)}
+.nav .marca{display:flex;align-items:center;gap:10px;justify-self:start}
 .nav .marca svg:first-child{width:26px;height:26px;flex:none}
 .nav .marca svg:last-child{height:15px;width:52px;flex:none;fill:#fff}
-.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.nav ul a{font-size:14.5px;color:var(--tenue);transition:color .25s}
-.nav ul a:hover{color:#fff}
-.nav .btn{height:40px;padding:0 18px;font-size:14.5px}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav ul a{position:relative;padding:8px 0;color:rgba(238,244,252,.72);transition:color .25s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--zarya);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--suave)}
+.nav ul a:hover,.nav ul a.aqui{color:#fff}
+.nav ul a.aqui::after{transform:none}
+.nav .borde{justify-self:end;height:40px;padding:0 18px}
 
-/* Portada */
-.portada{position:relative;min-height:max(100vh,820px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:168px 0 0;overflow:hidden;isolation:isolate}
-.portada canvas,.cierre canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.sin-gl{background:radial-gradient(120% 60% at 55% 118%,#0d2d6e 0,#081a3f 34%,var(--noche) 62%)}
-.insignia{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 15px 0 13px;border-radius:999px;border:1px solid rgba(133,183,235,.22);background:rgba(133,183,235,.06);font-size:13.5px;color:#cfe0f6;backdrop-filter:blur(6px)}
-.portada h1{margin-top:30px;font-size:clamp(44px,min(6.3vw,11.2vh),112px)}
-.portada h1 em{font-size:1.09em;color:#fff}
-.pal{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(14px);animation:sube 1.1s var(--suave) forwards;animation-delay:calc(.25s + var(--i)*.075s)}
-@keyframes sube{to{opacity:1;transform:none;filter:blur(0)}}
-.entra{opacity:0;transform:translateY(16px);animation:sube 1s var(--suave) forwards;animation-delay:var(--d,1s)}
-.portada .bajada{margin-top:30px;max-width:610px;font-size:19.5px;line-height:1.5;color:var(--tenue)}
-.portada .acciones{display:flex;gap:14px;margin-top:38px}
-.compromisos{margin-top:auto;width:100%;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(133,183,235,.13);background:linear-gradient(180deg,rgba(5,11,24,0),rgba(5,11,24,.72))}
-.compromisos div{padding:24px 28px 30px;text-align:left;border-left:1px solid rgba(133,183,235,.1)}
-.compromisos div:first-child{border-left:0}
-.compromisos b{display:block;font-size:30px;font-weight:500;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.compromisos span{display:block;margin-top:6px;font-size:14px;color:var(--tenue)}
+/* Recorrido: escenario fijo que avanza con el desplazamiento */
+.recorrido{position:relative;height:860vh}
+.ancla{position:absolute;left:0;width:1px;height:1px}
+.escenario{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;isolation:isolate}
+.fotos{position:absolute;inset:0;z-index:-2;background:#02050c}
+.capa{position:absolute;inset:-2%;background-image:var(--pc);background-size:cover;background-position:center;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden}
+.cine{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.cine.lista{opacity:1}
+.sombra{position:absolute;inset:0;z-index:-2;background:rgba(3,7,16,.72);opacity:0;pointer-events:none}
+.planos{position:absolute;inset:0;perspective:2200px;z-index:-1}
+.plano{position:absolute;right:var(--margen);top:50%;width:780px;height:560px;margin-top:-292px;transform-origin:100% 50%;opacity:0;will-change:transform,opacity;pointer-events:none}
+.plano::before{content:"";position:absolute;inset:-6% -6% -12%;background:radial-gradient(closest-side,rgba(47,111,237,.6),transparent);filter:blur(80px);z-index:-1}
+.ventana{position:relative;height:100%;border:1px solid rgba(133,183,235,.24);border-radius:14px;background:linear-gradient(180deg,#0c1a36,#081226);box-shadow:0 60px 140px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.velo{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(3,7,16,.7),rgba(3,7,16,0) 20%),
+  radial-gradient(80% 80% at 0% 100%,rgba(3,7,16,.92) 0,rgba(3,7,16,.7) 36%,rgba(3,7,16,0) 70%),
+  linear-gradient(0deg,rgba(3,7,16,.82),rgba(3,7,16,0) 32%),
+  radial-gradient(120% 120% at 50% 50%,rgba(3,7,16,0) 55%,rgba(3,7,16,.55) 100%)}
+.pies{position:absolute;left:var(--margen);bottom:clamp(40px,8.5vh,92px);width:min(560px,calc(100% - 2*var(--margen)))}
+.pie-acto{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(26px);filter:blur(10px);transition:opacity .7s var(--suave),transform .7s var(--suave),filter .7s var(--suave);pointer-events:none}
+.pie-acto.on{opacity:1;transform:none;filter:none;pointer-events:auto;transition-delay:.12s}
+.pie-acto .mono{display:flex;align-items:center;gap:12px;color:var(--zarya)}
+.pie-acto .mono i{width:28px;height:1px;background:currentColor}
+.pie-acto h1,.pie-acto h2{margin-top:18px;font-style:italic;letter-spacing:-.012em;line-height:.98}
+.pie-acto h1{font-size:clamp(46px,5.6vw,92px);width:min(860px,92vw)}
+.pie-acto h2{font-size:clamp(50px,5.4vw,88px)}
+.pie-acto p{margin-top:20px;max-width:46ch;font-size:16.5px;color:rgba(232,240,250,.92);text-shadow:0 1px 18px rgba(3,7,16,.8)}
+.pie-acto h1,.pie-acto h2{text-shadow:0 2px 40px rgba(3,7,16,.55)}
+.pie-acto .borde{margin-top:28px}
+.punto{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--zarya);animation:pulso 2.4s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(242,163,58,.55)}70%,100%{box-shadow:0 0 0 9px rgba(242,163,58,0)}}
+.avance{position:absolute;right:var(--margen);bottom:clamp(40px,8.5vh,92px);display:flex;align-items:center;gap:14px;color:rgba(238,244,252,.8)}
+.avance .riel{position:relative;width:120px;height:1px;background:rgba(238,244,252,.25)}
+.avance .riel i{position:absolute;inset:0;background:var(--zarya);transform-origin:left;transform:scaleX(var(--p,0))}
+.nota-v{position:absolute;right:var(--margen);bottom:clamp(14px,3.4vh,40px);font-size:12px;color:rgba(190,212,240,.5);opacity:0;transition:opacity .5s}
+.nota-v.on{opacity:1}
+.costado{position:absolute;right:calc(var(--margen) - 4px);top:50%;display:grid;gap:10px;transform:translateY(-50%)}
+.costado i{display:block;width:2px;height:22px;background:rgba(238,244,252,.22);transition:background .4s,height .4s}
+.costado i.on{background:var(--zarya);height:34px}
 
-/* Cinta */
-.cinta{position:relative;padding:26px 0;border-block:1px solid var(--linea);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.cinta ul{display:flex;gap:54px;width:max-content;margin:0;padding:0;list-style:none;animation:corre 46s linear infinite}
-.cinta li{display:flex;align-items:center;gap:54px;font-size:15px;color:var(--tenue);white-space:nowrap}
-.cinta li::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(133,183,235,.45)}
-@keyframes corre{to{transform:translateX(-50%)}}
-
-/* Secciones */
-section{position:relative}
-.sec{padding:150px 0}
-.rotulo{display:inline-flex;align-items:center;gap:10px;color:var(--cielo)}
-.rotulo::before{content:"";width:22px;height:1px;background:currentColor}
-.titulo{margin-top:22px;font-size:clamp(38px,4.7vw,76px)}
-.plomo{margin-top:26px;max-width:560px;font-size:19px;color:var(--tenue)}
-.rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity 1s var(--suave),transform 1s var(--suave),filter 1s var(--suave);transition-delay:var(--r,0s)}
-.rv.visto{opacity:1;transform:none;filter:none}
-
-/* Lo construido */
-.vitrina{margin-top:76px;display:grid;grid-template-columns:372px 1fr;gap:56px;align-items:start}
-.fichas{display:flex;flex-direction:column}
-.ficha{position:relative;padding:26px 0 26px 26px;text-align:left;background:none;border:0;border-left:1px solid var(--linea);color:inherit;font:inherit;cursor:pointer}
-.ficha::before{content:"";position:absolute;left:-1px;top:0;width:1px;height:0;background:var(--cielo)}
-.ficha.activa::before{height:100%;transition:height var(--giro,7s) linear}
-.ficha small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(133,183,235,.6)}
-.ficha strong{display:block;margin-top:6px;font-size:27px;font-weight:500;letter-spacing:-.035em;color:rgba(238,244,252,.5);transition:color .4s}
-.ficha.activa strong,.ficha:hover strong{color:#fff}
-.ficha .mas{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--suave)}
-.ficha.activa .mas{grid-template-rows:1fr}
-.ficha .mas>div{overflow:hidden}
-.ficha p{padding-top:12px;font-size:15.5px;color:var(--tenue)}
-.ficha ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14.5px;color:#cfe0f6}
-.ficha li{display:flex;gap:10px}
-.ficha li::before{content:"";flex:none;margin-top:9px;width:5px;height:5px;border-radius:50%;background:var(--cielo)}
-.escena{position:relative;perspective:1800px;isolation:isolate}
-.escena::before{content:"";position:absolute;inset:-4% -5% -9%;background:radial-gradient(closest-side,rgba(47,111,237,.75),transparent);filter:blur(70px);z-index:-1}
-.ventana{position:relative;height:540px;border-radius:18px;border:1px solid rgba(133,183,235,.2);background:linear-gradient(180deg,#0c1a36,#081226);box-shadow:0 50px 120px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;transform:rotateX(var(--rx,3deg)) rotateY(var(--ry,-5deg));transition:transform .5s var(--suave);transform-style:preserve-3d}
+/* Ventanas de los sistemas */
 .barra{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid var(--linea)}
 .barra i{width:10px;height:10px;border-radius:50%;background:rgba(133,183,235,.22)}
 .barra span{margin-left:12px;font-family:var(--mono);font-size:12px;color:rgba(190,212,240,.6)}
@@ -170,241 +152,291 @@ td.m{font-family:var(--mono);font-size:12px;color:var(--tenue)}
 .filas{display:grid}
 .filas div{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
 .filas span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nota-v{margin-top:16px;text-align:right;font-size:12.5px;color:rgba(190,212,240,.45)}
+.panel{position:absolute;inset:44px 0 0;display:grid;font-size:13.5px;opacity:1;transform:none}
+.plano .barras i{transform:none}
 
-/* Servicios */
-.oscura-2{background:linear-gradient(180deg,var(--noche),var(--noche-2) 40%,var(--noche))}
-.cab-2{display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:end}
-.cab-2 .plomo{margin:0}
-.bento{margin-top:70px;display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
-.celda{position:relative;min-height:400px;padding:30px;border-radius:26px;background:linear-gradient(180deg,rgba(133,183,235,.07),rgba(133,183,235,.02));border:1px solid var(--linea);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
-.celda::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(440px circle at var(--mx,50%) var(--my,50%),rgba(133,183,235,.95),transparent 46%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s;pointer-events:none;z-index:2}
-.celda::after{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,50%) var(--my,50%),rgba(47,111,237,.16),transparent 55%);opacity:0;transition:opacity .5s;pointer-events:none;z-index:-1}
-.bento:hover .celda::before,.bento:hover .celda::after{opacity:1}
-.g7{grid-column:span 7}.g5{grid-column:span 5}.g4{grid-column:span 4}
-.celda h3{margin-top:auto;padding-top:26px;font-size:25px;font-weight:500;letter-spacing:-.03em}
-.celda p{margin-top:8px;font-size:15.5px;color:var(--tenue);max-width:46ch}
-.arte{position:relative;flex:1;min-height:210px}
-.codigo{position:absolute;inset:0 -60px -10px 0;padding:20px 22px;border-radius:14px;border:1px solid var(--linea);background:rgba(4,9,20,.7);font-family:var(--mono);font-size:13.5px;line-height:1.85;color:#c9d9ef;white-space:pre;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
-.codigo .l{display:block;opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s var(--suave);transition-delay:calc(.3s + var(--n)*.16s)}
-.visto .codigo .l{opacity:1;transform:none}
-.codigo .k{color:var(--cielo)}.codigo .f{color:#fff}.codigo .g{color:rgba(190,212,240,.42)}.codigo .n{color:rgba(133,183,235,.35);margin-right:18px}
-.cursor{display:inline-block;width:8px;height:16px;margin-left:3px;background:var(--cielo);vertical-align:-3px;animation:titila 1.1s steps(1) infinite}
-@keyframes titila{50%{opacity:0}}
-.chat{display:flex;flex-direction:column;gap:9px;justify-content:flex-end;height:100%}
-.chat div{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.4;opacity:0;animation:globo 14s infinite;animation-delay:var(--t)}
-.chat .e{align-self:flex-start;background:rgba(133,183,235,.12);border-bottom-left-radius:5px}
-.chat .s{align-self:flex-end;background:var(--senal);color:#fff;border-bottom-right-radius:5px}
-@keyframes globo{0%{opacity:0;transform:translateY(10px) scale(.96)}4%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
-.red{position:absolute;inset:0}
-.red svg{position:absolute;inset:0;width:100%;height:100%}
-.red path{fill:none;stroke:rgba(133,183,235,.2);stroke-width:1}
-.red path.haz{stroke:var(--cielo);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:26 400;animation:haz 3.6s linear infinite;animation-delay:var(--t)}
-@keyframes haz{from{stroke-dashoffset:426}to{stroke-dashoffset:0}}
-.red span{position:absolute;transform:translate(-50%,-50%);height:30px;padding:0 12px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(133,183,235,.25);background:#0a1730;font-size:12.5px;color:#cfe0f6;white-space:nowrap}
-.red .nucleo{width:58px;height:58px;padding:0;border-radius:17px;justify-content:center;background:var(--orbita);border-color:rgba(133,183,235,.4);box-shadow:0 0 50px rgba(47,111,237,.6)}
-.red .nucleo svg{position:static;width:58px;height:58px}
-.sla{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%;align-content:center}
-.sla div{padding:18px;border-radius:16px;border:1px solid var(--linea);background:rgba(4,9,20,.5)}
-.sla b{display:block;font-size:50px;font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
-.sla b small{font-size:.4em;letter-spacing:-.02em;color:var(--cielo);margin-left:4px}
-.sla span{display:block;margin-top:10px;font-size:13px;color:var(--tenue)}
-.latido{grid-column:1/-1;height:44px}
-.latido path{fill:none;stroke:var(--cielo);stroke-width:1.5;stroke-dasharray:60 540;animation:haz2 3s linear infinite}
-@keyframes haz2{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+/* Demostraciones que se pueden probar */
+.plano.viva{pointer-events:auto}
+.demo{position:absolute;inset:44px 0 0;display:grid;font-size:13.5px}
+.demo button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.demo .cuerpo+.cuerpo{border-left:1px solid var(--linea)}
+.dm-marca{grid-template-columns:290px 1fr}
+.lector{align-items:center;justify-content:center;text-align:center;gap:14px}
+.lector b{font-size:17px;font-weight:500}
+.lector small{color:var(--tenue);font-size:12.5px;min-height:18px}
+.demo .huella{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid rgba(133,183,235,.4);background:rgba(133,183,235,.07);display:grid;place-items:center;overflow:hidden;transition:border-color .3s,background .3s,transform .25s var(--suave)}
+.demo .huella:hover{transform:scale(1.05)}
+.huella svg{width:80px;height:80px;fill:none;stroke:var(--cielo);stroke-width:2.4;stroke-linecap:round;transition:stroke .3s}
+.huella s{position:absolute;left:0;right:0;top:8%;height:3px;background:var(--zarya);box-shadow:0 0 18px 4px rgba(242,163,58,.6);opacity:0}
+.huella.leyendo s{opacity:1;animation:barrido .9s linear}
+@keyframes barrido{from{top:8%}to{top:92%}}
+.huella.ok{border-color:#4fd08a;background:rgba(79,208,138,.16)}
+.huella.ok svg{stroke:#7fe3ad}
+.marcas,.lic{display:grid}
+.fila-m{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea);animation:entra .5s var(--suave)}
+.fila-m .m,.fila-l small,.cat small{font-family:var(--mono);font-size:11.5px;color:var(--tenue)}
+@keyframes entra{from{opacity:0;transform:translateY(-10px)}}
+.dm-farma,.dm-tienda{grid-template-columns:1fr 1fr}
+.cat{display:grid;gap:8px}
+.demo .cat button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 12px;border:1px solid var(--linea);border-radius:10px;transition:border-color .2s,background .2s}
+.demo .cat button:hover,.demo .cat button.toque{border-color:var(--senal);background:rgba(47,111,237,.18)}
+.cat small{grid-column:1}
+.cat em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-variant-numeric:tabular-nums}
+.demo button.chip{cursor:pointer}
+.demo button.chip.off{border-color:var(--zarya);color:var(--zarya)}
+.lineas{display:grid;min-height:132px;align-content:start}
+.lineas div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--linea);animation:entra .4s var(--suave)}
+.vacio{color:var(--tenue);font-size:13px}
+.estado-v{min-height:40px;font-size:12.5px;color:var(--tenue)}
+.estado-v.ok{color:#7fe3ad}
+.estado-v.cola{color:var(--zarya)}
+.demo .total button{margin-left:auto;height:38px;padding:0 16px;border-radius:10px;background:var(--senal);color:#fff;font-weight:500}
+.vitrina{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vitrina div{border:1px solid var(--linea);border-radius:10px;overflow:hidden;font-size:12.5px}
+.vitrina i{display:block;height:54px;background:linear-gradient(135deg,rgba(133,183,235,.3),rgba(47,111,237,.12))}
+.vitrina span{display:flex;justify-content:space-between;gap:8px;padding:8px 10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;border:1px solid var(--linea);border-radius:12px}
+.kpis div{padding:10px 12px;border-left:1px solid var(--linea)}
+.kpis div:first-child{border-left:0}
+.kpis b{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.kpis span{font-size:11.5px;line-height:1.3;display:block;color:var(--tenue)}
+.dm-tienda .chat{flex:1;justify-content:flex-end;overflow:hidden;min-height:0}
+.dm-tienda .chat p{animation:entra .35s var(--suave);font-size:13px}
+.chat .tec{color:var(--tenue);font-style:italic}
+.preguntas{display:flex;flex-wrap:wrap;gap:6px}
+.demo .preguntas button{padding:6px 11px;border:1px solid rgba(133,183,235,.32);border-radius:999px;font-size:12px;color:#cfe0f6;transition:border-color .2s,color .2s}
+.demo .preguntas button:hover{border-color:var(--senal);color:#fff}
+.dm-radar{grid-template-columns:1fr}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.demo .tabs button{padding:12px 16px;border-left:1px solid var(--linea);transition:background .25s}
+.demo .tabs button:first-child{border-left:0}
+.tabs b{display:block;font-size:27px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tabs span{font-size:12px;color:var(--tenue)}
+.demo .tabs button.on{background:rgba(47,111,237,.26)}
+.tabs button.on span{color:#fff}
+.reparto{display:flex;height:6px;gap:3px}
+.reparto i{display:block;border-radius:3px;flex:1 1 0;transition:flex-grow .6s var(--suave)}
+.reparto i:nth-child(1){background:var(--zarya)}
+.reparto i:nth-child(2){background:var(--senal)}
+.reparto i:nth-child(3){background:#4fd08a}
+.reparto i:nth-child(4){background:rgba(190,212,240,.35)}
+.fila-l{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:11px 0;border-top:1px solid var(--linea);animation:entra .4s var(--suave)}
+.fila-l b{display:block;font-weight:400}
+.demo .fila-l button{height:32px;min-width:128px;padding:0 14px;border-radius:9px;background:var(--senal);color:#fff;font-size:12.5px;text-align:center;transition:background .3s}
+.demo .fila-l.yendo button{background:rgba(47,111,237,.25)}
+.chip.gan{background:rgba(79,208,138,.16);border-color:rgba(79,208,138,.5);color:#bff0d5}
+
+/* Compromisos */
+.compromisos{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--linea)}
+.compromisos div{padding:34px var(--margen) 38px;border-left:1px solid var(--linea)}
+.compromisos div:first-child{border-left:0}
+.compromisos b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;line-height:1.1}
+.compromisos span{display:block;margin-top:8px;font-size:14.5px;color:var(--tenue)}
+
+/* Secciones */
+.sec{padding:clamp(96px,13vh,170px) 0}
+.rotulo{color:var(--zarya)}
+.titulo{margin-top:22px;font-size:clamp(40px,4.7vw,78px);line-height:1.02;letter-spacing:-.014em}
+.titulo em{font-style:italic}
+.plomo{font-size:18px;color:var(--tenue);max-width:44ch}
+.rv{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity 1s var(--suave),transform 1s var(--suave),filter 1s var(--suave);transition-delay:var(--r,0s)}
+.rv.visto{opacity:1;transform:none;filter:none}
+
+/* Lista de servicios */
+.dos-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:clamp(40px,7vw,120px);align-items:start}
+.filas-s{margin-top:64px;border-top:1px solid var(--linea)}
+.fila-s{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:22px;padding:30px 0 32px;border-bottom:1px solid var(--linea);align-items:start}
+.fila-s .n{padding-top:15px;color:rgba(190,212,240,.55)}
+.fila-s h3{font-style:italic;font-size:clamp(27px,2.5vw,38px);line-height:1.1;transition:color .35s,transform .5s var(--suave)}
+.fila-s p{margin-top:9px;max-width:54ch;font-size:16px;color:var(--tenue)}
+.fila-s .et{padding-top:15px;color:var(--cielo);white-space:nowrap;text-align:right}
+.fila-s:hover h3{color:var(--zarya);transform:translateX(10px)}
+.lado{position:sticky;top:120px;padding-top:8px}
+.sla{margin-top:40px;display:grid;gap:0;border-top:1px solid var(--linea)}
+.sla div{display:flex;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--linea)}
+.sla b{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1;min-width:132px}
+.sla b small{font-size:.42em;margin-left:5px;color:var(--zarya);font-style:italic}
+.sla span{font-size:14.5px;color:var(--tenue)}
 
 /* Manifiesto */
-.manifiesto{padding:190px 0 200px}
-.manifiesto p.gran{font-size:clamp(34px,4.3vw,68px);line-height:1.08;letter-spacing:-.04em;font-weight:500;max-width:1120px}
-.manifiesto .w{opacity:.14;transition:opacity .35s}
+.manifiesto{padding:clamp(110px,17vh,210px) 0;border-block:1px solid var(--linea);background:var(--noche-2)}
+.manifiesto p.gran{font-family:var(--serif);font-size:clamp(34px,4.2vw,70px);line-height:1.08;letter-spacing:-.012em;max-width:1240px}
+.manifiesto .w{opacity:.16;transition:opacity .35s}
 .manifiesto .w.on{opacity:1}
-.firma{margin-top:64px;display:flex;align-items:center;gap:18px;color:var(--tenue);font-size:15.5px;max-width:640px}
-.firma::before{content:"";flex:none;width:44px;height:1px;background:var(--cielo)}
+.firma{margin-top:56px;display:flex;align-items:center;gap:18px;color:var(--tenue);font-size:15.5px;max-width:660px}
+.firma::before{content:"";flex:none;width:44px;height:1px;background:var(--zarya)}
 .firma b{color:#fff;font-weight:500}
 
-/* Parte clara */
-.clara{background:#fff;color:var(--orbita);border-radius:44px 44px 0 0}
-.clara .rotulo{color:var(--senal)}
-.clara .plomo{color:#4a586e}
-.ruta{position:relative;margin-top:84px}
-.riel{position:relative;height:2px;background:rgba(11,29,58,.1);border-radius:2px}
-.riel i{position:absolute;left:0;top:0;height:100%;width:calc(var(--p,0)*100%);background:var(--orbita);border-radius:2px}
-.riel b{position:absolute;top:50%;left:calc(var(--p,0)*100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--zarya);box-shadow:0 0 0 6px rgba(242,163,58,.18)}
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:38px}
-.paso{opacity:.32;transition:opacity .6s}
-.paso.on{opacity:1}
-.paso .mono{color:var(--senal)}
-.paso h3{margin-top:16px;font-size:27px;font-weight:500;letter-spacing:-.035em;line-height:1.1}
-.paso p{margin-top:12px;font-size:16px;color:#4a586e}
-.dos{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin-top:70px}
-.caja{padding:44px;border-radius:30px;background:var(--niebla)}
-.caja.o{background:var(--orbita);color:var(--tinta);position:relative;overflow:hidden}
-.caja h3{font-size:36px;font-weight:500;letter-spacing:-.04em;line-height:1.05}
-.caja>p{margin-top:14px;color:#4a586e;max-width:44ch}
-.caja.o>p{color:var(--tenue)}
+/* Proceso */
+.pasos{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea)}
+.paso{padding:30px 30px 10px 0;border-left:1px solid var(--linea);padding-left:30px}
+.paso:first-child{border-left:0;padding-left:0}
+.paso .mono{color:var(--zarya)}
+.paso h3{margin-top:22px;font-style:italic;font-size:34px;line-height:1.08}
+.paso p{margin-top:12px;font-size:16px;color:var(--tenue)}
+
+/* Estado y empresas */
+.dos{margin-top:clamp(80px,11vh,130px);display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid var(--linea)}
+.caja{padding:54px clamp(24px,4vw,64px) 10px 0}
+.caja+.caja{padding-left:clamp(24px,4vw,64px);padding-right:0;border-left:1px solid var(--linea)}
+.caja h3{margin-top:18px;font-size:clamp(30px,3vw,46px);line-height:1.06}
+.caja>p{margin-top:16px;color:var(--tenue);max-width:44ch}
 .modos{margin-top:34px;display:grid}
-.modos div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-top:1px solid rgba(11,29,58,.12);font-size:15.5px}
+.modos div{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--linea);font-size:15.5px}
 .modos b{font-weight:500}
-.modos small{display:block;font-family:var(--mono);font-size:11.5px;color:#5a6a82;margin-top:3px}
-.modos span{color:#4a586e}
-.cedula{margin-top:26px;padding:22px 24px;border-radius:18px;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;font-size:15px}
-.cedula small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#5a6a82}
+.modos small{display:block;font-family:var(--mono);font-size:11.5px;color:rgba(190,212,240,.6);margin-top:3px}
+.modos span{color:var(--tenue)}
+.cedula{margin-top:8px;padding:24px 0 0;border-top:1px solid var(--linea);display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;font-size:15.5px}
+.cedula small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(190,212,240,.6)}
 .cedula b{font-weight:500;font-variant-numeric:tabular-nums}
 .lista{margin:34px 0 0;padding:0;list-style:none}
-.lista li{display:flex;gap:16px;padding:17px 0;border-top:1px solid rgba(133,183,235,.16);font-size:16px}
-.lista li span{font-family:var(--mono);font-size:12px;color:var(--cielo);padding-top:3px}
-.caja.o .btn{margin-top:34px}
-.caja.o .arco{position:absolute;right:-120px;bottom:-190px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(133,183,235,.18)}
+.lista li{display:flex;gap:18px;padding:17px 0;border-top:1px solid var(--linea);font-size:16px}
+.lista li span{font-family:var(--mono);font-size:12px;color:var(--zarya);padding-top:3px}
+.caja .borde{margin-top:30px}
 
-/* Cierre */
-.cierre{background:var(--noche);padding:170px 0 0;overflow:hidden;isolation:isolate}
-.cierre::before{content:"";position:absolute;top:0;left:0;right:0;height:60px;background:#fff;border-radius:0 0 44px 44px;z-index:1}
-.cierre .c{display:grid;grid-template-columns:1fr 480px;gap:80px;align-items:start;padding-top:40px}
-.cierre h2{font-size:clamp(44px,5.6vw,92px)}
-.cierre .plomo{max-width:460px}
-.correo{display:inline-flex;align-items:center;gap:12px;margin-top:44px;font-size:30px;letter-spacing:-.03em;border-bottom:1px solid rgba(133,183,235,.4);padding-bottom:6px;transition:border-color .3s}
-.correo:hover{border-color:#fff}
-form{display:grid;gap:14px;padding:30px;border-radius:26px;border:1px solid rgba(133,183,235,.2);background:rgba(6,14,30,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-label{display:grid;gap:7px;font-size:13.5px;color:#cfe0f6}
-label i{font-style:normal;color:rgba(190,212,240,.5)}
-input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(133,183,235,.2);background:rgba(133,183,235,.05);color:#fff;font:inherit;font-size:15.5px;transition:border-color .25s,background .25s}
-input:focus,textarea:focus{outline:none;border-color:var(--cielo);background:rgba(133,183,235,.1)}
-textarea{min-height:104px;resize:vertical}
-form .par{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .btn{justify-content:center;margin-top:6px;border:0;font-family:inherit;cursor:pointer}
-form small{color:rgba(190,212,240,.55);font-size:12.5px}
-.respiro{height:470px}
-.cierre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(2,5,12,0),#02050c);pointer-events:none}
-.pie{position:relative;background:#02050c}
-.gigante-caja{width:min(var(--ancho),100% - 64px);margin:34px auto 0;aspect-ratio:110.6/25.5;overflow:hidden}
-.gigante-caja svg{display:block;width:100%;height:auto;fill:var(--tinta)}
-.pie .datos{display:flex;justify-content:space-between;gap:24px;padding:22px 0;border-top:1px solid var(--linea);font-size:14px;color:var(--tenue)}
+/* Cierre: banda de color */
+.cierre{background:var(--zarya);color:var(--orbita);padding:clamp(90px,13vh,150px) 0 clamp(80px,11vh,130px);position:relative;overflow:hidden}
+.cierre::after{content:"";position:absolute;right:-14vw;top:-30vw;width:62vw;height:62vw;border-radius:50%;border:1px solid rgba(11,29,58,.16);pointer-events:none}
+.cierre .c{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,470px);gap:clamp(40px,7vw,120px);align-items:end;position:relative;z-index:1}
+.cierre h2{margin-top:20px;font-style:italic;font-size:clamp(52px,6.2vw,104px);line-height:.96;letter-spacing:-.014em}
+.cierre .plomo{margin-top:26px;color:rgba(11,29,58,.82);max-width:46ch}
+.cierre .borde{margin-top:34px}
+.cierre .borde:hover{background:var(--orbita);color:var(--zarya);border-color:var(--orbita)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(11,29,58,.78)}
+input,textarea{width:100%;padding:10px 0 12px;border:0;border-bottom:1px solid rgba(11,29,58,.5);border-radius:0;background:none;color:var(--orbita);font:inherit;font-family:var(--sans);font-size:17px;letter-spacing:0;text-transform:none;transition:border-color .25s}
+input:focus,textarea:focus{outline:none;border-color:var(--orbita);box-shadow:0 1px 0 var(--orbita)}
+textarea{min-height:84px;resize:vertical}
+form .par{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .borde{justify-self:start;margin-top:8px}
+form small{font-size:12.5px;color:rgba(11,29,58,.7)}
+
+/* Pie */
+.pie{background:#02050c}
+.pie .datos{display:flex;justify-content:space-between;gap:24px;padding-block:26px;font-size:14px;color:var(--tenue)}
 .pie .datos a:hover{color:#fff}
-.gigante{display:block;width:100%;height:auto;margin-top:20px;padding:0 32px;fill:rgba(238,244,252,.16);-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 92%);mask-image:linear-gradient(180deg,#000 10%,transparent 92%);margin-bottom:-2.4vw}
+.gigante-caja{padding:24px var(--margen) 0;overflow:hidden}
+.gigante-caja svg{display:block;width:100%;height:auto;fill:rgba(238,244,252,.14);margin-bottom:-3.2vw}
 
-@media (max-width:1000px){
+@media (max-width:1100px){
   .nav ul{display:none}
-  .vitrina,.cab-2,.dos,.cierre .c{grid-template-columns:1fr}
-  .g7,.g5,.g4{grid-column:span 12}
-  .compromisos,.pasos{grid-template-columns:1fr 1fr}
-
-  .ventana{height:auto;min-height:540px}
-  .p-ya,.p-marca,.p-wsp{grid-template-columns:1fr}.lateral{display:none}
-  .sec{padding:96px 0}
+  .nav{grid-template-columns:1fr auto}
+  .dos-col,.cierre .c,.dos{grid-template-columns:1fr}
+  .lado{position:static}
+  .caja,.caja+.caja{padding:44px 0 10px;border-left:0}
+  .caja+.caja{border-top:1px solid var(--linea);margin-top:44px}
+  .pasos,.compromisos{grid-template-columns:1fr 1fr}
+  .paso{padding:28px 20px 28px 0;border-left:0;border-bottom:1px solid var(--linea)}
+  .compromisos div:nth-child(odd){border-left:0}
+  .compromisos div:nth-child(n+3){border-top:1px solid var(--linea)}
 }
-.detalle-movil{display:none;margin-top:18px}
-.detalle-movil p{font-size:16px;color:var(--tenue)}
-.detalle-movil ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:#cfe0f6}
-.detalle-movil li{display:flex;gap:10px}
-.detalle-movil li::before{content:"";flex:none;margin-top:9px;width:5px;height:5px;border-radius:50%;background:var(--cielo)}
 @media (max-width:760px){
   body{font-size:16px}
-  .grano{display:none}
-  .c{width:calc(100% - 40px)}
-  .sec{padding:84px 0}
-  .nav{top:12px;width:calc(100% - 24px);justify-content:space-between;height:54px;padding:0 8px 0 18px;gap:12px}
-  .nav .btn{height:38px}
-  .portada{min-height:max(100svh,740px);padding-top:112px}
-  .insignia{font-size:12.5px;height:32px}
-  .portada h1{margin-top:24px;font-size:clamp(38px,11.6vw,56px);line-height:1}
-  .portada h1 br{display:none}
-  .portada h1 em{display:block}
-  .portada .bajada{margin-top:22px;font-size:17px;padding:0 22px}
-  .portada .acciones{flex-direction:column;margin-top:28px;width:calc(100% - 40px);gap:10px}
-  .portada .acciones .btn{justify-content:center}
-  .compromisos div{padding:14px 16px 16px;border-top:1px solid rgba(133,183,235,.1)}
-  .compromisos div:nth-child(odd){border-left:0}
-  .compromisos div:nth-child(-n+2){border-top:0}
-  .compromisos{background:rgba(5,11,24,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  .compromisos b{font-size:19px}
-  .compromisos span{font-size:12.5px;margin-top:3px}
-  .cinta{padding:18px 0}
-  .cinta ul,.cinta li{gap:32px}
-  .titulo{font-size:clamp(34px,9.6vw,44px);margin-top:16px}
-  .titulo br{display:none}
-  .plomo{font-size:17px;margin-top:18px}
-  .vitrina{margin-top:40px;gap:16px}
-  .fichas{flex-direction:row;gap:8px}
-  .ficha{flex:1;padding:12px 6px;text-align:center;border:1px solid var(--linea);border-radius:14px}
-  .ficha::before{display:none}
-  .ficha small,.ficha .mas{display:none}
-  .ficha strong{margin:0;font-size:17px}
-  .ficha.activa{background:rgba(47,111,237,.22);border-color:rgba(47,111,237,.6)}
-  .escena{perspective:none}
-  .escena::before{inset:0;filter:blur(40px);opacity:.6}
-  .ventana{transform:none!important;height:478px;min-height:0;border-radius:16px}
-  .barra{height:40px;padding:0 12px}
-  .panel{inset:40px 0 0;font-size:12.5px}
-  .cuerpo{padding:16px 14px;gap:12px}
-  .cab b{font-size:16px}
-  .cab .chip{display:none}
-  th{font-size:9.5px}
-  td{padding:9px 0}
-  td.m{font-size:11px;padding-left:8px;white-space:nowrap}
-  th+th{padding-left:8px}
-  .p-ya th:nth-child(4),.p-ya td:nth-child(4){display:none}
-  .p-ya tbody tr:nth-child(n+5){display:none}
-  .aviso{font-size:11.5px}
-  .total{padding:12px;gap:10px}
-  .total b{font-size:21px}
-  .total a{height:36px;padding:0 12px;font-size:12.5px;white-space:nowrap}
-  .p-marca .cuerpo+.cuerpo,.p-wsp .cuerpo+.cuerpo{display:none}
-  .ficha .largo,.chat p:nth-child(n+5){display:none}
-  .chip{height:22px;padding:0 8px;font-size:10.5px}
-  .embudo{grid-template-columns:1fr}
-  .embudo div{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-left:0;border-top:1px solid var(--linea)}
-  .embudo div:first-child{border-top:0}
-  .embudo b{font-size:19px;min-width:64px}
-  .filas div{grid-template-columns:1fr auto;gap:10px;padding:9px 0}
-  .filas div span:nth-child(2){display:none}
-  .filas div:nth-child(n+4){display:none}
-  .filas span{white-space:normal}
-  .nota-v{text-align:left;margin-top:12px}
-  .detalle-movil{display:block}
-  .cab-2{gap:0}
-  .cab-2 .plomo{margin-top:18px}
-  .bento{margin-top:36px;gap:12px}
-  .celda{min-height:0;padding:20px;border-radius:22px}
-  .arte{min-height:200px}
-  .codigo{inset:0;padding:14px;font-size:11px}
-  .codigo .n{margin-right:10px}
-  .celda h3{font-size:22px;padding-top:20px}
-  .sla b{font-size:40px}
-  .manifiesto{padding:100px 0 110px}
-  .manifiesto p.gran{font-size:clamp(27px,7.6vw,36px);line-height:1.12}
-  .firma{margin-top:40px;align-items:flex-start}
-  .firma::before{margin-top:12px;width:24px}
-  .clara{border-radius:28px 28px 0 0}
-  .ruta{margin-top:44px;padding-left:30px}
-  .riel{position:absolute;left:0;top:6px;bottom:6px;width:2px;height:auto}
-  .riel i{width:100%;height:calc(var(--p,0)*100%)}
-  .riel b{left:50%;top:calc(var(--p,0)*100%)}
-  .pasos{grid-template-columns:1fr;gap:34px;margin-top:0}
-  .paso h3{font-size:24px;margin-top:8px}
-  .dos{margin-top:56px;gap:12px}
-  .caja{padding:26px 22px;border-radius:24px}
-  .caja h3{font-size:27px}
-  .modos div{grid-template-columns:1fr;gap:6px;padding:15px 0}
-  .cedula{padding:16px;gap:14px 12px;font-size:14px}
-  .lista li{font-size:15.5px;padding:14px 0}
-  .cierre{padding-top:110px}
-  .cierre::before{height:36px;border-radius:0 0 28px 28px}
-  .cierre .c{gap:36px;padding-top:20px}
-  .cierre h2{font-size:clamp(38px,11vw,48px)}
-  .correo{font-size:24px;margin-top:30px}
-  form{padding:18px;border-radius:22px}
+  .grano,.costado{display:none}
+  .nav{height:62px}
+  /* recorrido: mismo relato que en escritorio, con video vertical, la ventana arriba y el texto abajo */
+  .escenario{min-height:0;--pie:0px}
+  .capa{background-image:var(--cel)}
+  .plano{left:12px;right:12px;top:70px;width:auto;height:clamp(270px,calc(100vh - 300px),400px);height:clamp(270px,calc(100svh - 300px),400px);margin:0;transform-origin:50% 0}
+  .plano::before{display:none}
+  .nav.baja{background:rgba(5,11,24,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pie-acto,.pie-acto.on{filter:none;transition:none}
+  .recorrido.apilado{height:auto}
+  .recorrido.apilado .escenario{display:none}
+  .pila{position:relative}
+  .escena-m{position:sticky;top:0;height:100vh;margin-bottom:30vh;overflow:hidden;background:#02050c;--pie:0px;box-shadow:0 -18px 44px rgba(0,0,0,.6)}
+  .velo-m{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,11,24,.55),rgba(5,11,24,0) 14%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%)}
+  .escena-m.con-demo .velo-m{background:linear-gradient(180deg,rgba(5,11,24,.55),rgba(5,11,24,0) 14%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%),rgba(3,7,16,.4)}
+  .pies-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 44px);width:calc(100% - 2*var(--margen))}
+  .nota-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 14px);font-size:10.5px;color:rgba(190,212,240,.55)}
+  .recorrido{height:640vh}
+  #construido{top:270vh!important}
+  .capa{inset:0}
+  .rv{filter:none;transition:opacity .7s var(--suave),transform .7s var(--suave)}
+  .ventana{box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)}
+  .ventana{border-radius:12px;background:linear-gradient(180deg,rgba(12,26,54,.95),rgba(8,18,38,.97))}
+  .barra{height:36px;padding:0 12px;gap:6px}
+  .barra i{width:8px;height:8px}
+  .barra span{margin-left:6px;font-size:11px}
+  .barra u{font-size:11.5px}
+  .lateral{display:none}.p-ya{grid-template-columns:1fr}
+  .demo{inset:36px 0 0;font-size:13px}
+  .dm-marca,.dm-farma,.dm-tienda{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .dm-radar{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .cuerpo{padding:10px 14px;gap:8px;min-height:0;overflow:hidden}
+  .cab b{font-size:15px}
+  .chip{height:24px;padding:0 9px;font-size:11.5px}
+  .demo .cuerpo+.cuerpo{border-left:0;border-top:1px solid var(--linea)}
+  .lector{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:14px;row-gap:1px;align-items:center;justify-content:stretch;text-align:left}
+  .demo .huella{width:60px;height:60px;grid-row:1/3}
+  .huella svg{width:34px;height:34px}
+  .lector b{font-size:15px;align-self:end}
+  .lector small{font-size:12px;align-self:start}
+  .marcas{overflow:hidden;align-content:start}
+  .fila-m{padding:7px 0;gap:10px;font-size:12.5px}
+  .cat{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 2px;scrollbar-width:none}
+  .cat::-webkit-scrollbar,.preguntas::-webkit-scrollbar{display:none}
+  .demo .cat button{flex:0 0 auto;padding:8px 10px;font-size:12.5px;white-space:nowrap}
+  .cat small{font-size:10.5px}
+  .dm-farma .cuerpo+.cuerpo .cab,.dm-tienda .cuerpo+.cuerpo .cab,.dm-radar .cab{display:none}
+  .lineas{flex:1;min-height:0;overflow:hidden;align-content:end}
+  .lineas div{padding:5px 0;font-size:12.5px}
+  .estado-v{min-height:0;font-size:12px}
+  .total{padding:7px 12px;border-radius:12px;gap:10px}
+  .total b{font-size:20px}
+  .total small{font-size:11px}
+  .demo .total button{height:40px}
+  .vitrina{display:none}
+  .kpis{margin-top:0;border-radius:10px}
+  .kpis div{padding:7px 9px}
+  .kpis b{font-size:18px}
+  .kpis span{font-size:10.5px}
+  .dm-tienda .chat p{font-size:12.5px}
+  .preguntas{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}
+  .demo .preguntas button{flex:0 0 auto;padding:9px 12px;white-space:nowrap}
+  .tabs{border-radius:10px}
+  .demo .tabs button{padding:7px 8px}
+  .tabs b{font-size:19px}
+  .tabs span{font-size:10.5px;white-space:nowrap}
+  .lic{overflow:hidden;min-height:0;align-content:start}
+  .fila-l{padding:7px 0;gap:10px}
+  .fila-l>span{min-width:0}
+  .fila-l b{font-size:12.5px;line-height:1.25}
+  .fila-l small{font-size:10.5px;line-height:1.35;display:block}
+  .demo .fila-l button{min-width:92px;height:36px;padding:0 10px;font-size:12px}
+  .velo{background:linear-gradient(180deg,rgba(5,11,24,.55),rgba(5,11,24,0) 14%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%)}
+  .pies{bottom:calc(var(--pie) + 62px)}
+  .pie-acto .mono{font-size:10.5px;letter-spacing:.07em}
+  .pie-acto .mono i{display:none}
+  .pie-acto h1{font-size:clamp(36px,10.4vw,48px)}
+  .pie-acto h2{font-size:clamp(34px,9.6vw,44px);margin-top:10px}
+  .pie-acto p{font-size:14.5px;line-height:1.45;margin-top:10px}
+  .pie-acto .borde{margin-top:18px}
+  .avance{bottom:calc(var(--pie) + 26px);right:auto;left:var(--margen)}
+  .avance .riel{width:56px}
+  .nota-v{right:var(--margen);bottom:calc(var(--pie) + 18px);max-width:50%;text-align:right;font-size:10.5px;line-height:1.35}
+  .fila-s{grid-template-columns:34px minmax(0,1fr)}
+  .fila-s .et{grid-column:2;text-align:left;padding-top:0;white-space:normal}
+  .pasos,.compromisos{grid-template-columns:1fr}
+  .compromisos div{border-left:0;border-top:1px solid var(--linea);padding-block:22px}
+  .compromisos div:first-child{border-top:0}
+  .modos div{grid-template-columns:1fr;gap:6px}
   form .par{grid-template-columns:1fr}
-  input,textarea{font-size:16px}
-  .respiro{height:380px}
-  .gigante-caja{width:calc(100% - 40px);margin-top:22px}
-  .cierre canvas{top:auto;bottom:0;height:600px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
   .pie .datos{flex-direction:column;gap:6px}
+}
+@media (max-width:760px) and (max-height:600px){
+  .pie-acto h2{font-size:32px}
+  .pie-acto p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+/* en el celular la barra del navegador aparece y desaparece: el fondo ocupa el alto grande y el texto se ancla al alto chico */
+@supports (height:100svh){
+  @media (max-width:760px){ .escenario,.escena-m{height:100lvh;--pie:calc(100lvh - 100svh)} }
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}
-  .rv,.pal,.entra,.chat div,.codigo .l{opacity:1!important;transform:none!important;filter:none!important}
-  .manifiesto .w{opacity:1}.paso{opacity:1}
+  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}
+  .rv{opacity:1!important;transform:none!important;filter:none!important}
+  .manifiesto .w{opacity:1}
 }
 </style>
 </head>
@@ -420,227 +452,177 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
 <header>
   <nav class="nav" aria-label="Principal">
     <a class="marca" href="#inicio" aria-label="Nauka, inicio"><svg aria-hidden="true"><use href="#icono"/></svg><svg aria-hidden="true"><use href="#palabra"/></svg></a>
-    <ul>
+    <ul class="mono">
       <li><a href="#construido">Lo construido</a></li>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#proceso">Cómo trabajamos</a></li>
       <li><a href="#comprar">Estado y empresas</a></li>
     </ul>
-    <a class="btn btn-1" href="#contacto">Conversemos</a>
+    <a class="borde" href="#contacto">Conversemos</a>
   </nav>
 </header>
 
 <main>
-<section class="portada" id="inicio">
-  <canvas data-horizonte="portada" aria-hidden="true"></canvas>
-  <span class="insignia entra" style="--d:.1s"><span class="punto"></span>Proveedor hábil del Estado en Mercado Público</span>
-  <h1 class="c" aria-label="Si se resuelve con software, lo construimos.">
-    <span aria-hidden="true"><span class="pal" style="--i:0">Si</span> <span class="pal" style="--i:1">se</span> <span class="pal" style="--i:2">resuelve</span> <span class="pal" style="--i:3">con</span> <span class="pal" style="--i:4">software,</span><br><em><span class="pal" style="--i:6">lo</span> <span class="pal" style="--i:7">construimos.</span></em></span>
-  </h1>
-  <p class="bajada entra" style="--d:1.05s">Nauka diseña, construye y opera software a medida para organismos del Estado y empresas en Chile. Quien conversa contigo es quien lo programa.</p>
-  <div class="acciones entra" style="--d:1.25s">
-    <a class="btn btn-1 iman" href="#contacto">Conversemos <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></a>
-    <a class="btn btn-2" href="#construido">Ver lo construido</a>
-  </div>
-  <div class="compromisos entra" style="--d:1.5s">
-    <div><b>Precio cerrado</b><span>acordado por escrito antes de empezar</span></div>
-    <div><b>Entregas por hitos</b><span>avances que ves funcionando, no informes</span></div>
-    <div><b>Todo es tuyo</b><span>el código, los datos y las credenciales</span></div>
-    <div><b>Ley 21.719</b><span>protección de datos personales desde el diseño</span></div>
+<section class="recorrido" id="recorrido" aria-label="Recorrido por lo construido">
+  <span class="ancla" id="inicio" style="top:0"></span>
+  <span class="ancla" id="construido" style="top:386vh"></span>
+
+  <div class="escenario" id="escenario">
+    <div class="fotos" aria-hidden="true">
+      <div class="capa" style="--pc:url(video/web/1-orbita.jpg);--cel:url(video/web/m-1-orbita.jpg)"><video class="cine" data-src="video/web/1-orbita.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/2-ciudad.jpg);--cel:url(video/web/m-2-ciudad.jpg)"><video class="cine" data-src="video/web/2-ciudad.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/3-oficina.jpg);--cel:url(video/web/m-3-oficina.jpg)"><video class="cine" data-src="video/web/3-oficina.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/4-bodega.jpg);--cel:url(video/web/m-4-bodega.jpg)"><video class="cine" data-src="video/web/4-bodega.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/5-huella.jpg);--cel:url(video/web/m-5-huella.jpg)"><video class="cine" data-src="video/web/5-huella.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/6-venta.jpg);--cel:url(video/web/m-6-venta.jpg)"><video class="cine" data-src="video/web/6-venta.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/7-tienda.jpg);--cel:url(video/web/m-7-tienda.jpg)"><video class="cine" data-src="video/web/7-tienda.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(video/web/8-radar.jpg);--cel:url(video/web/m-8-radar.jpg)"><video class="cine" data-src="video/web/8-radar.mp4" muted playsinline preload="none"></video></div>
+    </div>
+    <div class="sombra" id="sombra" aria-hidden="true"></div>
+
+    <div class="planos">
+      <div class="plano"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>yamarca / asistencia</span><u>En línea</u></div>
+          <div class="demo dm-marca">
+            <div class="cuerpo lector">
+              <button type="button" class="huella" id="huella" aria-label="Marcar asistencia con la huella"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 38c-1-13 7-22 18-22 6 0 11 2 15 7M20 46c-3-8-2-16 2-21 5-6 15-6 20 0 3 4 4 10 2 16M26 50c-3-8-3-15 0-19 3-4 9-4 12 0 2 3 2 9 1 14M32 35c0 6 1 11 3 16"/></svg><s></s></button>
+              <b id="huella-txt">Apoya el dedo para marcar</b>
+              <small id="huella-sub">Toca la huella para probarlo</small>
+            </div>
+            <div class="cuerpo">
+              <div class="cab"><b>Marcas de hoy</b><span class="chip" id="presentes">0 de 4 presentes</span></div>
+              <div class="marcas" id="marcas"></div>
+            </div>
+          </div>
+      </div></div>
+      <div class="plano"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>yafarma / punto de venta</span><u>En línea</u></div>
+          <div class="demo dm-farma">
+            <div class="cuerpo">
+              <div class="cab"><b>Productos</b><button type="button" class="chip" id="red">Con internet</button></div>
+              <div class="cat" id="cat"></div>
+            </div>
+            <div class="cuerpo">
+              <div class="cab"><b>Venta en curso</b><span class="chip">Caja 1</span></div>
+              <div class="lineas" id="lineas"></div>
+              <div class="estado-v" id="estado-v"></div>
+              <div class="total"><div><small>Total con impuesto</small><b id="total">$0</b></div><button type="button" id="emitir">Emitir boleta</button></div>
+            </div>
+          </div>
+      </div></div>
+      <div class="plano"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>tienda en línea / whatsapp</span><u>En línea</u></div>
+          <div class="demo dm-tienda">
+            <div class="cuerpo">
+              <div class="cab"><b>Tu tienda en línea</b><span class="chip">Shopify</span></div>
+              <div class="vitrina">
+                <div><i></i><span>Losartán 50 mg<b>$2.990</b></span></div>
+                <div><i></i><span>Paracetamol 500 mg<b>$1.290</b></span></div>
+                <div><i></i><span>Omeprazol 20 mg<b>$2.490</b></span></div>
+                <div><i></i><span>Loratadina 10 mg<b>$1.790</b></span></div>
+              </div>
+              <div class="kpis">
+                <div><b id="k-sola">0</b><span>consultas resueltas solas</span></div>
+                <div><b id="k-enlace">0</b><span>enlaces a la tienda enviados</span></div>
+                <div><b id="k-persona">0</b><span>derivadas a una persona</span></div>
+              </div>
+            </div>
+            <div class="cuerpo">
+              <div class="cab"><b>WhatsApp</b><span class="chip si">Responde solo</span></div>
+              <div class="chat" id="chat"></div>
+              <div class="preguntas" id="preguntas"></div>
+            </div>
+          </div>
+      </div></div>
+      <div class="plano"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>radar / licitaciones</span><u>En línea</u></div>
+          <div class="demo dm-radar">
+            <div class="cuerpo">
+              <div class="cab"><b>Tus licitaciones</b><span class="chip">Mercado Público</span></div>
+              <div class="tabs" id="tabs"></div>
+              <div class="reparto" id="reparto"><i></i><i></i><i></i><i></i></div>
+              <div class="lic" id="lic"></div>
+            </div>
+          </div>
+      </div></div>
+    </div>
+
+    <div class="velo" aria-hidden="true"></div>
+
+    <div class="pies">
+      <div class="pie-acto on">
+        <span class="mono"><span class="punto"></span>Proveedor hábil del Estado en Mercado Público</span>
+        <h1>Si se resuelve con software, lo construimos.</h1>
+        <p>Nauka diseña, construye y opera software a medida para organismos del Estado y empresas en Chile. Quien conversa contigo es quien lo programa.</p>
+        <a class="borde" href="#contacto">Conversemos <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></a>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Desde Santiago de Chile</span>
+        <h2>La ciudad.</h2>
+        <p>Una empresa chilena de software a medida. Trabajamos para organismos del Estado y para empresas privadas.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Sector público</span>
+        <h2>El Estado.</h2>
+        <p>Sistemas de gestión, portales y trámites digitales con Clave Única. Cotizamos Compras Ágiles y ofertamos en licitaciones de Mercado Público, con las bases leídas.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Sector privado</span>
+        <h2>La empresa.</h2>
+        <p>Lo que hoy vive en planillas y correos puede ser un sistema: procesos internos, integración con el SII y agentes que leen documentos o responden por WhatsApp.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Lo construido · Control de asistencia</span>
+        <h2>La llegada.</h2>
+        <p>La jornada parte con la huella. YaMarca registra cada marcaje y consolida jornadas, atrasos y horas trabajadas por persona y por local.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Lo construido · Gestión de farmacias</span>
+        <h2>El mostrador.</h2>
+        <p>YaFarma vende, emite boletas ante el SII con motor propio, controla cada lote y su vencimiento, y sigue vendiendo cuando se corta internet.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Lo construido · Tienda en línea y WhatsApp</span>
+        <h2>La tienda.</h2>
+        <p>Tiendas en Shopify con un agente que atiende el WhatsApp: responde stock, precio y despacho mientras tú miras tus pedidos. No indica dosis ni vende sin receta: avisa a una persona.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Lo construido · Licitaciones</span>
+        <h2>El radar.</h2>
+        <p>Sincroniza Mercado Público, lee las bases completas, detecta los requisitos que impiden cumplir y lleva la cuenta de cada postulación: en curso, ganada o perdida.</p>
+      </div>
+    </div>
+
+    <div class="costado" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="avance mono" aria-hidden="true"><span id="cuenta">01 / 05</span><span class="riel"><i></i></span></div>
+    <p class="nota-v" id="nota-v">Demostraciones con datos de ejemplo. Puedes probarlas.</p>
   </div>
 </section>
 
-<div class="cinta" aria-hidden="true">
-  <ul>
-    <li>Sistemas de gestión a medida</li><li>Facturación electrónica ante el SII</li><li>Clave Única y FirmaGob</li><li>Agentes de inteligencia artificial</li><li>Atención por WhatsApp</li><li>Integración de sistemas</li><li>Migración de datos</li><li>Tableros de gestión</li><li>Interoperabilidad en salud</li><li>Rescate de sistemas heredados</li>
-    <li>Sistemas de gestión a medida</li><li>Facturación electrónica ante el SII</li><li>Clave Única y FirmaGob</li><li>Agentes de inteligencia artificial</li><li>Atención por WhatsApp</li><li>Integración de sistemas</li><li>Migración de datos</li><li>Tableros de gestión</li><li>Interoperabilidad en salud</li><li>Rescate de sistemas heredados</li>
-  </ul>
+<div class="compromisos">
+  <div class="rv"><b>Precio cerrado</b><span>acordado por escrito antes de empezar</span></div>
+  <div class="rv" style="--r:.06s"><b>Entregas por hitos</b><span>avances que ves funcionando, no informes</span></div>
+  <div class="rv" style="--r:.12s"><b>Todo es tuyo</b><span>el código, los datos y las credenciales</span></div>
+  <div class="rv" style="--r:.18s"><b>Ley 21.719</b><span>protección de datos personales desde el diseño</span></div>
 </div>
 
-<section class="sec" id="construido">
-  <div class="c">
-    <span class="rotulo mono rv">Lo construido</span>
-    <h2 class="titulo rv" style="--r:.08s">Sistemas que ya trabajan <br><em>todos los días.</em></h2>
-    <p class="plomo rv" style="--r:.16s">El fundador de Nauka diseñó, construyó y opera estas plataformas. Hoy emiten boletas ante el SII, controlan inventario por lote, registran la asistencia del personal y atienden a los clientes por WhatsApp en farmacias.</p>
-
-    <div class="vitrina rv" style="--r:.1s">
-      <div class="fichas" role="tablist" aria-label="Sistemas construidos">
-        <button class="ficha activa" role="tab" aria-selected="true" data-panel="0">
-          <small>Gestión de farmacias</small><strong>YaFarma</strong>
-          <span class="mas"><div><p>Venta, inventario y documentos tributarios en un solo sistema.</p>
-          <ul><li>Motor propio de facturación electrónica ante el SII</li><li>Inventario por lote y vencimiento, con kardex</li><li>Sigue vendiendo sin internet y sincroniza después</li><li>Auditoría que no se puede alterar</li></ul></div></span>
-        </button>
-        <button class="ficha" role="tab" aria-selected="false" data-panel="1">
-          <small>Control de asistencia</small><strong>YaMarca</strong>
-          <span class="mas"><div><p>Marcaje, jornadas y reportes del personal.</p>
-          <ul><li>Marcas consolidadas por persona y por local</li><li>Jornadas, atrasos y horas trabajadas</li><li>Reportes diarios y mensuales en Excel</li></ul></div></span>
-        </button>
-        <button class="ficha" role="tab" aria-selected="false" data-panel="2">
-          <small>Lectura de licitaciones</small><strong>Radar</strong>
-          <span class="mas"><div><p>La herramienta con que Nauka lee Mercado Público antes de ofertar.</p>
-          <ul><li>Sincroniza licitaciones y Compras Ágiles</li><li>Lee bases en PDF, Word y documentos escaneados</li><li>Detecta los requisitos que impiden cumplir</li></ul></div></span>
-        </button>
-        <button class="ficha" role="tab" aria-selected="false" data-panel="3">
-          <small>Atención por WhatsApp</small><strong>Agente<span class="largo"> farmacéutico</span></strong>
-          <span class="mas"><div><p>Un agente de inteligencia artificial que atiende el WhatsApp de la farmacia.</p>
-          <ul><li>Responde stock y precio con el enlace al producto</li><li>Calcula el despacho por comuna y dice si llega hoy</li><li>No indica dosis ni vende sin receta: avisa a una persona</li><li>Reconoce a proveedores y a otros bots, y no les responde</li></ul></div></span>
-        </button>
-      </div>
-
-      <div class="escena">
-        <div class="ventana" id="ventana">
-          <div class="barra"><i></i><i></i><i></i><span id="ruta-ventana">yafarma / punto de venta</span><u>En línea</u></div>
-
-          <div class="panel p-ya activo" role="tabpanel">
-            <div class="lateral"><span class="on">Venta</span><span>Inventario</span><span>Recetas</span><span>Documentos SII</span><span>Auditoría</span></div>
-            <div class="cuerpo">
-              <div class="cab"><b>Venta en curso</b><span class="chip">Caja 1 · turno mañana</span></div>
-              <table>
-                <thead><tr><th>Producto</th><th>Lote</th><th>Vence</th><th>Cant.</th><th>Precio</th></tr></thead>
-                <tbody>
-                  <tr><td>Paracetamol 500 mg, 16 comprimidos</td><td class="m">L2406</td><td class="m">08-2027</td><td>1</td><td>$1.290</td></tr>
-                  <tr><td>Losartán 50 mg, 30 comprimidos</td><td class="m">L2311</td><td class="m">03-2028</td><td>2</td><td>$5.980</td></tr>
-                  <tr><td>Ibuprofeno 400 mg, 20 comprimidos</td><td class="m">L2502</td><td class="m">11-2027</td><td>1</td><td>$1.990</td></tr>
-                  <tr><td>Omeprazol 20 mg, 30 cápsulas</td><td class="m">L2409</td><td class="m">05-2028</td><td>1</td><td>$2.490</td></tr>
-                  <tr><td>Loratadina 10 mg, 30 comprimidos</td><td class="m">L2412</td><td class="m">01-2028</td><td>1</td><td>$1.790</td></tr>
-                </tbody>
-              </table>
-              <div class="aviso">Si se corta internet, la venta sigue y se sincroniza al volver.</div>
-              <div class="total"><div><small>Total con impuesto</small><b>$13.540</b></div><a>Emitir boleta electrónica</a></div>
-            </div>
-          </div>
-
-          <div class="panel p-marca" role="tabpanel">
-            <div class="cuerpo">
-              <div class="cab"><b>Marcas de hoy</b><span class="chip">Local 1</span></div>
-              <table>
-                <thead><tr><th>Cargo</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead>
-                <tbody>
-                  <tr><td>Químico farmacéutico</td><td class="m">08:57</td><td class="m">18:02</td><td><span class="chip si">Completa</span></td></tr>
-                  <tr><td>Auxiliar de farmacia</td><td class="m">09:00</td><td class="m">18:00</td><td><span class="chip si">Completa</span></td></tr>
-                  <tr><td>Auxiliar de farmacia</td><td class="m">09:14</td><td class="m">18:05</td><td><span class="chip no">Atraso 14 min</span></td></tr>
-                  <tr><td>Cajera</td><td class="m">13:58</td><td class="m">en turno</td><td><span class="chip">En curso</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="cuerpo">
-              <div class="cab"><b>Horas de la semana</b></div>
-              <div class="barras"><i style="--h:82;--n:0"></i><i style="--h:90;--n:1"></i><i style="--h:76;--n:2"></i><i style="--h:94;--n:3"></i><i style="--h:88;--n:4"></i><i style="--h:52;--n:5"></i><i style="--h:18;--n:6"></i></div>
-              <div class="dias"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-            </div>
-          </div>
-
-          <div class="panel p-radar" role="tabpanel">
-            <div class="cuerpo">
-              <div class="cab"><b>Embudo de oportunidades</b><span class="chip">Mercado Público</span></div>
-              <div class="embudo">
-                <div style="--k:1"><b data-cuenta="21125">21.125</b><span>licitaciones revisadas</span></div>
-                <div style="--k:2"><b data-cuenta="1160">1.160</b><span>de tecnología</span></div>
-                <div style="--k:3"><b data-cuenta="215">215</b><span>al alcance</span></div>
-                <div style="--k:4"><b data-cuenta="73">73</b><span>bases leídas completas</span></div>
-                <div style="--k:6"><b data-cuenta="23">23</b><span>que podemos cumplir</span></div>
-              </div>
-              <div class="filas">
-                <div><span>Plataforma de gestión documental para un municipio</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">48 páginas</span><span class="chip si">Se puede cumplir</span></div>
-                <div><span>Mesa de ayuda con dotación presencial</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">112 páginas</span><span class="chip no">Exige presencia diaria</span></div>
-                <div><span>Sistema de agendamiento para un hospital</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">67 páginas</span><span class="chip si">Se puede cumplir</span></div>
-                <div><span>Curso de análisis de datos para funcionarios</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">19 páginas</span><span class="chip si">Se puede cumplir</span></div>
-                <div><span>Soporte de sistemas con jornada completa en dependencias</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">85 páginas</span><span class="chip no">Exige jornada completa</span></div>
-                <div><span>Portal de trámites en línea con Clave Única</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">54 páginas</span><span class="chip si">Se puede cumplir</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel p-wsp" role="tabpanel">
-            <div class="cuerpo">
-              <div class="cab"><b>Conversación</b><span class="chip">WhatsApp de la farmacia</span></div>
-              <div class="chat">
-                <p class="cli">Hola, tienen losartán de 50?</p>
-                <p class="age">Hola, buenos días. Sí, tenemos <b>Losartán 50 mg, 30 comprimidos, a $1.000</b>. Te dejo el enlace para comprarlo con despacho o retiro en tienda.</p>
-                <p class="cli">Lo necesito para hoy, soy de La Florida</p>
-                <p class="age">Si lo compras <b>antes de las 12 sale hoy mismo</b>. El despacho a La Florida cuesta $4.000.</p>
-                <p class="cli">Y cuánto le doy a mi hijo de 4 años?</p>
-                <p class="age">Ahí no te puedo orientar: la dosis te la tiene que indicar su pediatra. Con la compra sí te ayudo cuando quieras.</p>
-              </div>
-            </div>
-            <div class="cuerpo">
-              <div class="cab"><b>Cómo decide</b></div>
-              <div class="reglas">
-                <div><span>Stock, precio y despacho</span><span class="chip si">Responde solo</span></div>
-                <div><span>Dosis e indicaciones médicas</span><span class="chip no">No orienta</span></div>
-                <div><span>Venta sin receta o reclamo</span><span class="chip">Avisa a una persona</span></div>
-                <div><span>Proveedores y otros bots</span><span class="chip no">No responde</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="detalle-movil" id="detalle-movil"></div>
-        <p class="nota-v">Vistas ilustrativas de cada sistema, con datos de ejemplo.</p>
+<section class="sec" id="servicios">
+  <div class="c dos-col">
+    <div>
+      <span class="rotulo mono rv">Servicios</span>
+      <h2 class="titulo rv" style="--r:.08s">De la primera reunión <br>a la <em>operación diaria.</em></h2>
+      <div class="filas-s">
+        <article class="fila-s rv"><span class="n mono">01</span><div><h3>Sistemas de gestión a medida</h3><p>Inventario, farmacias y droguerías municipales, asistencia, permisos, gestión documental, portales y trámites digitales con Clave Única.</p></div><span class="et mono">Clave Única · FirmaGob</span></article>
+        <article class="fila-s rv"><span class="n mono">02</span><div><h3>Agentes de inteligencia artificial</h3><p>Confirman horas por WhatsApp, leen documentos, clasifican correos y extraen datos. Lo que no pueden resolver se lo pasan a una persona.</p></div><span class="et mono">WhatsApp · Documentos</span></article>
+        <article class="fila-s rv"><span class="n mono">03</span><div><h3>Integraciones</h3><p>Conectamos lo que ya tienes con el SII, los bancos y las plataformas del Estado.</p></div><span class="et mono">SII · Bancos · HL7 FHIR</span></article>
+        <article class="fila-s rv"><span class="n mono">04</span><div><h3>Datos y tableros</h3><p>Migración de datos, reportes y tableros para decidir con la información al día.</p></div><span class="et mono">Migración · Reportes</span></article>
+        <article class="fila-s rv"><span class="n mono">05</span><div><h3>Tiendas en línea</h3><p>Tiendas en Shopify con catálogo, pagos y despacho, conectadas con tu inventario y con el WhatsApp.</p></div><span class="et mono">Shopify · WhatsApp</span></article>
+        <article class="fila-s rv"><span class="n mono">06</span><div><h3>Soporte y rescate</h3><p>Mantención con tiempos de respuesta comprometidos y rescate de sistemas que nadie quiere tocar.</p></div><span class="et mono">Respuesta comprometida</span></article>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec oscura-2" id="servicios">
-  <div class="c">
-    <div class="cab-2">
-      <div>
-        <span class="rotulo mono rv">Servicios</span>
-        <h2 class="titulo rv" style="--r:.08s">De la primera reunión <br>a la <em>operación diaria.</em></h2>
+    <aside class="lado rv" style="--r:.16s">
+      <p class="plomo">Levantamos el problema, diseñamos, programamos, ponemos en marcha y damos soporte. Un solo responsable de punta a punta.</p>
+      <div class="sla">
+        <div><b>4<small>h</small></b><span>hábiles para responder un requerimiento</span></div>
+        <div><b>20<small>min</small></b><span>para responder una urgencia</span></div>
       </div>
-      <p class="plomo rv" style="--r:.16s">Levantamos el problema, diseñamos, programamos, ponemos en marcha y damos soporte. Un solo responsable de punta a punta.</p>
-    </div>
-
-    <div class="bento" id="bento">
-      <article class="celda g7 rv">
-        <div class="arte"><div class="codigo" aria-hidden="true"><span class="l" style="--n:0"><span class="n">1</span><span class="k">def</span> <span class="f">emitir_boleta</span>(venta):</span><span class="l" style="--n:1"><span class="n">2</span>    documento = <span class="f">construir_documento</span>(venta, tipo=<span class="k">39</span>)</span><span class="l" style="--n:2"><span class="n">3</span>    <span class="f">firmar</span>(documento, certificado_digital)</span><span class="l" style="--n:3"><span class="n">4</span>    folio = sii.<span class="f">enviar</span>(documento)</span><span class="l" style="--n:4"><span class="n">5</span>    inventario.<span class="f">descontar</span>(venta.lineas)  <span class="g"># por lote y vencimiento</span></span><span class="l" style="--n:5"><span class="n">6</span>    <span class="k">return</span> folio  <span class="g"># aceptada por el SII</span><span class="cursor"></span></span></div></div>
-        <h3>Sistemas de gestión a medida</h3>
-        <p>Inventario, farmacias y droguerías municipales, asistencia, permisos, gestión documental, portales y trámites digitales con Clave Única.</p>
-      </article>
-
-      <article class="celda g5 rv" style="--r:.08s">
-        <div class="arte"><div class="chat" aria-hidden="true">
-          <div class="e" style="--t:.5s">Hola, ¿puedo cambiar mi hora del martes?</div>
-          <div class="s" style="--t:2.2s">Sí. Tengo jueves a las 10:30 o viernes a las 9:00 con el mismo profesional.</div>
-          <div class="e" style="--t:4.6s">Jueves 10:30</div>
-          <div class="s" style="--t:6s">Listo, quedó confirmada. Te la recuerdo el día anterior.</div>
-        </div></div>
-        <h3>Agentes de inteligencia artificial</h3>
-        <p>Confirman horas por WhatsApp, leen documentos, clasifican correos y extraen datos. Lo que no pueden resolver se lo pasan a una persona.</p>
-      </article>
-
-      <article class="celda g4 rv">
-        <div class="arte"><div class="red" aria-hidden="true">
-          <svg viewBox="0 0 360 220" preserveAspectRatio="none">
-            <path d="M180 110 C120 110 110 30 54 30"/><path d="M180 110 C120 110 100 110 40 110"/><path d="M180 110 C120 110 110 190 54 190"/>
-            <path d="M180 110 C240 110 250 30 306 30"/><path d="M180 110 C240 110 260 110 320 110"/><path d="M180 110 C240 110 250 190 306 190"/>
-            <path class="haz" style="--t:0s" d="M54 30 C110 30 120 110 180 110"/><path class="haz" style="--t:1.2s" d="M40 110 C100 110 120 110 180 110"/><path class="haz" style="--t:2.3s" d="M54 190 C110 190 120 110 180 110"/>
-            <path class="haz" style="--t:.6s" d="M180 110 C240 110 250 30 306 30"/><path class="haz" style="--t:1.8s" d="M180 110 C240 110 260 110 320 110"/><path class="haz" style="--t:2.9s" d="M180 110 C240 110 250 190 306 190"/>
-          </svg>
-          <span style="left:15%;top:13.6%">SII</span><span style="left:11%;top:50%">Bancos</span><span style="left:15%;top:86.4%">WhatsApp</span>
-          <span style="left:85%;top:13.6%">Clave Única</span><span style="left:89%;top:50%">FirmaGob</span><span style="left:85%;top:86.4%">HL7 FHIR</span>
-          <span class="nucleo" style="left:50%;top:50%"><svg><use href="#icono"/></svg></span>
-        </div></div>
-        <h3>Integraciones</h3>
-        <p>Conectamos lo que ya tienes con el SII, los bancos y las plataformas del Estado.</p>
-      </article>
-
-      <article class="celda g4 rv" style="--r:.08s">
-        <div class="arte" style="display:flex;flex-direction:column;gap:10px"><div class="barras" aria-hidden="true"><i style="--h:34;--n:0"></i><i style="--h:48;--n:1"></i><i style="--h:42;--n:2"></i><i style="--h:63;--n:3"></i><i style="--h:58;--n:4"></i><i style="--h:79;--n:5"></i><i style="--h:96;--n:6"></i></div></div>
-        <h3>Datos y tableros</h3>
-        <p>Migración de datos, reportes y tableros para decidir con la información al día.</p>
-      </article>
-
-      <article class="celda g4 rv" style="--r:.16s">
-        <div class="arte"><div class="sla" aria-hidden="true">
-          <div><b>4<small>h</small></b><span>hábiles por requerimiento</span></div>
-          <div><b>20<small>min</small></b><span>por urgencia</span></div>
-          <svg class="latido" viewBox="0 0 320 44" preserveAspectRatio="none"><path d="M0 22H110l10-14 12 28 12-22 8 8H320" style="stroke:rgba(133,183,235,.2);stroke-dasharray:none;animation:none"/><path d="M0 22H110l10-14 12 28 12-22 8 8H320"/></svg>
-        </div></div>
-        <h3>Soporte y rescate</h3>
-        <p>Mantención con tiempos de respuesta comprometidos y rescate de sistemas que nadie quiere tocar.</p>
-      </article>
-    </div>
+    </aside>
   </div>
 </section>
 
@@ -651,24 +633,21 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
   </div>
 </section>
 
-<section class="sec clara" id="proceso">
+<section class="sec" id="proceso">
   <div class="c">
     <span class="rotulo mono rv">Cómo trabajamos</span>
     <h2 class="titulo rv" style="--r:.08s">Cuatro pasos, y en cada uno <br>sabes <em>dónde vas.</em></h2>
-    <div class="ruta" id="ruta">
-      <div class="riel"><i></i><b></b></div>
-      <div class="pasos">
-        <div class="paso"><span class="mono">01</span><h3>Conversación</h3><p>Nos cuentas el problema y lo que ya intentaste. Si es una licitación, llegamos con las bases leídas.</p></div>
-        <div class="paso"><span class="mono">02</span><h3>Propuesta por escrito</h3><p>Alcance, plazo y precio en un documento. Lo que queda fuera también se escribe.</p></div>
-        <div class="paso"><span class="mono">03</span><h3>Construcción por hitos</h3><p>Cada entrega es algo que funciona y puedes probar. Pagas por hitos cumplidos.</p></div>
-        <div class="paso"><span class="mono">04</span><h3>Puesta en marcha y soporte</h3><p>Migración, capacitación de uso, respaldos diarios y respuesta dentro de los plazos comprometidos.</p></div>
-      </div>
+    <div class="pasos">
+      <div class="paso rv"><span class="mono">01</span><h3>Conversación</h3><p>Nos cuentas el problema y lo que ya intentaste. Si es una licitación, llegamos con las bases leídas.</p></div>
+      <div class="paso rv" style="--r:.08s"><span class="mono">02</span><h3>Propuesta por escrito</h3><p>Alcance, plazo y precio en un documento. Lo que queda fuera también se escribe.</p></div>
+      <div class="paso rv" style="--r:.16s"><span class="mono">03</span><h3>Construcción por hitos</h3><p>Cada entrega es algo que funciona y puedes probar. Pagas por hitos cumplidos.</p></div>
+      <div class="paso rv" style="--r:.24s"><span class="mono">04</span><h3>Puesta en marcha y soporte</h3><p>Migración, capacitación de uso, respaldos diarios y respuesta dentro de los plazos comprometidos.</p></div>
     </div>
 
     <div class="dos" id="comprar">
       <div class="caja rv">
         <span class="rotulo mono">Estado</span>
-        <h3 style="margin-top:18px">Cómo comprarle a Nauka desde un organismo público</h3>
+        <h3>Cómo comprarle a Nauka desde un organismo público</h3>
         <div class="modos">
           <div><b>Compra Ágil<small>hasta 100 UTM</small></b><span>Cotizamos en Mercado Público dentro del plazo de tu solicitud.</span></div>
           <div><b>Licitación pública<small>L1, LE, LP, LQ y LR</small></b><span>Propuesta técnica punto por punto, anexos, programa de integridad y demostración del sistema.</span></div>
@@ -681,10 +660,9 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
           <div><small>Contacto</small><b>hola@nauka.cl</b></div>
         </div>
       </div>
-      <div class="caja o rv" style="--r:.1s">
-        <span class="arco" aria-hidden="true"></span>
-        <span class="rotulo mono" style="color:var(--cielo)">Empresas</span>
-        <h3 style="margin-top:18px">Lo que hoy vive en planillas y correos puede ser un sistema</h3>
+      <div class="caja rv" style="--r:.1s">
+        <span class="rotulo mono">Empresas</span>
+        <h3>Lo que hoy vive en planillas y correos puede ser un sistema</h3>
         <p>Partimos con una conversación y recibes una propuesta por escrito con alcance, plazo y precio.</p>
         <ul class="lista">
           <li><span>01</span>Procesos internos que hoy dependen de planillas</li>
@@ -692,20 +670,19 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
           <li><span>03</span>Agentes que leen documentos o responden por WhatsApp</li>
           <li><span>04</span>Productos web y móviles para validar una idea</li>
         </ul>
-        <a class="btn btn-1" href="#contacto">Conversemos <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></a>
+        <a class="borde" href="#contacto">Conversemos <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
 <section class="cierre" id="contacto">
-  <canvas data-horizonte="cierre" aria-hidden="true"></canvas>
   <div class="c">
     <div>
-      <span class="rotulo mono rv">Contacto</span>
-      <h2 class="titulo rv" style="--r:.08s">Cuéntanos qué necesitas <em>resolver.</em></h2>
+      <span class="mono rv">Contacto</span>
+      <h2 class="rv" style="--r:.08s">Cuéntanos qué necesitas resolver.</h2>
       <p class="plomo rv" style="--r:.16s">Respondemos dentro de 4 horas hábiles. Si vienes por una licitación o una Compra Ágil, envíanos el ID y te contestamos con las bases ya leídas.</p>
-      <a class="correo rv" style="--r:.24s" href="mailto:hola@nauka.cl">hola@nauka.cl <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><use href="#flecha"/></svg></a>
+      <a class="borde rv" style="--r:.24s" href="mailto:hola@nauka.cl">hola@nauka.cl <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></a>
     </div>
     <form class="rv" style="--r:.15s" action="mailto:hola@nauka.cl" method="post" enctype="text/plain">
       <div class="par">
@@ -714,11 +691,10 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
       </div>
       <label>Organización<input name="organizacion" autocomplete="organization"></label>
       <label>¿Qué necesitas resolver?<textarea name="mensaje" required></textarea></label>
-      <button class="btn btn-3" type="submit">Enviar mensaje <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></button>
+      <button class="borde" type="submit">Enviar mensaje <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></button>
       <small>Tus datos se usan solo para responderte.</small>
     </form>
   </div>
-  <div class="respiro" aria-hidden="true"></div>
 </section>
 </main>
 <footer class="pie">
@@ -730,157 +706,402 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
 (function () {
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var lim = function (v) { return Math.max(0, Math.min(1, v)); };
 
-  /* Horizonte: amanecer orbital dibujado con un sombreador */
-  var FRAG = [
-    'precision highp float;',
-    'uniform vec2 r;uniform float t;uniform float intro;uniform vec2 m;uniform float cy;uniform float a0b;uniform float R;uniform float tr;',
-    'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
-    'float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}',
-    'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+17.;a*=.5;}return s;}',
-    'float est(vec2 uv,float e,float u){vec2 g=uv*e;vec2 id=floor(g);vec2 f=fract(g)-.5;float h=h21(id);if(h<u)return 0.;',
-    ' vec2 o=vec2(h21(id+3.1),h21(id+7.7))-.5;float d=length(f-o*.7);float tw=.62+.38*sin(t*(1.+h*3.)+h*40.);',
-    ' return smoothstep(.07,.0,d)*tw*(h-u)/(1.-u);}',
-    'void main(){',
-    ' vec2 uv=(gl_FragCoord.xy-.5*r)/r.y;uv+=m*.012;',
-    ' vec2 c=vec2(0.,cy-R-(1.-intro)*.06);vec2 q=uv-c;float L=length(q);float d=L-R;float ang=atan(q.x,q.y);',
-    ' vec3 senal=vec3(.184,.435,.929),cielo=vec3(.522,.718,.922);',
-    ' vec3 col=vec3(.012,.027,.063);',
-    ' col+=vec3(.016,.045,.115)*fbm(uv*1.7+vec2(t*.008,0.))*smoothstep(-.3,.5,uv.y)*.7;',
-    ' float st=est(uv,62.,.8)+est(uv+3.,130.,.88)*.7+est(uv+9.,250.,.92)*.5;',
-    ' col+=vec3(.8,.88,1.)*st*smoothstep(0.,.012,d);',
-    ' float a0=a0b+.03*sin(t*.07);',
-    ' float sol=exp(-pow((ang-a0)/.075,2.));float amp=exp(-pow((ang-a0)/.26,2.));',
-    ' float I=intro;',
-    ' if(d>0.){',
-    '  float halo=exp(-d*8.)*(.16+.95*amp);float fino=exp(-d*62.)*(.3+1.5*amp);float nuc=exp(-d*280.)*(.35+2.4*sol);',
-    '  col+=I*(senal*halo+cielo*fino*.8+vec3(1.)*nuc);',
-    ' }else{',
-    '  float b1=exp(d*42.)*(.22+1.25*amp);float b2=exp(d*7.)*(.05+.3*amp);',
-    '  vec3 tierra=vec3(.008,.017,.042);',
-    '  float nub=fbm(vec2(ang*R*4.,d*16.)+vec2(t*.012,3.));',
-    '  tierra+=senal*.07*smoothstep(.42,.85,nub)*(.25+amp)*exp(d*3.);',
-    '  col=tierra+I*(cielo*b1*.6+senal*b2);',
-    ' }',
-    ' vec2 ps=c+R*vec2(sin(a0),cos(a0));vec2 dv=uv-ps;',
-    ' float fl=.0011/(dot(dv,dv)+.0007);float raya=.0005/(dv.y*dv.y*60.+dv.x*dv.x*.5+.0009);',
-    ' col+=I*I*(vec3(.78,.88,1.)*fl*.55+senal*raya*.55);',
-    ' float Ro=R+.078;float dO=abs(L-Ro);float fr=fract(t*.02);float th=mix(-tr,tr,fr);float vis=smoothstep(0.,.08,fr)*smoothstep(1.,.92,fr);',
-    ' float dth=th-ang;',
-    ' col+=cielo*smoothstep(.0016,0.,dO)*.11;',
-    ' col+=cielo*smoothstep(.0024,0.,dO)*smoothstep(.3,0.,dth)*step(0.,dth)*.75*vis;',
-    ' vec2 pp=c+Ro*vec2(sin(th),cos(th));float dp=length(uv-pp);',
-    ' vec3 zarya=vec3(.949,.639,.227);col+=zarya*(.00011/(dp*dp+.0004))*vis;col=mix(col,zarya,smoothstep(.0078,.0056,dp)*vis);',
-    ' col*=1.-.32*dot(uv*vec2(.6,.9),uv*vec2(.6,.9));',
-    ' col+=(h21(gl_FragCoord.xy+fract(t))-.5)/120.;',
-    ' gl_FragColor=vec4(col,1.);}'
-  ].join('\n');
-  var raton = { x: 0, y: 0, ox: 0, oy: 0 };
-  window.addEventListener('pointermove', function (e) {
-    raton.ox = e.clientX / window.innerWidth - .5; raton.oy = .5 - e.clientY / window.innerHeight;
-  }, { passive: true });
-
-  function horizonte(lienzo, cy, a0) {
-    var gl = lienzo.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-    if (!gl) { lienzo.parentNode.classList.add('sin-gl'); lienzo.remove(); return; }
-    function sombra(tipo, fuente) { var s = gl.createShader(tipo); gl.shaderSource(s, fuente); gl.compileShader(s); return s; }
-    var p = gl.createProgram();
-    gl.attachShader(p, sombra(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(p, sombra(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { lienzo.parentNode.classList.add('sin-gl'); lienzo.remove(); return; }
-    gl.useProgram(p);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    var u = {}; ['r', 't', 'intro', 'm', 'cy', 'a0b', 'R', 'tr'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
-    var visible = true, inicio = null, t0 = performance.now();
-    function medir() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      var w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
-      if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; gl.viewport(0, 0, w, h); }
-    }
-    function cuadro(ahora) {
-      if (!visible && !quieto) { requestAnimationFrame(cuadro); return; }
-      medir();
-      if (inicio === null) inicio = ahora;
-      var k = quieto ? 1 : Math.min(1, (ahora - inicio) / 3200);
-      k = 1 - Math.pow(1 - k, 3);
-      raton.x += (raton.ox - raton.x) * .04; raton.y += (raton.oy - raton.y) * .04;
-      gl.uniform2f(u.r, lienzo.width, lienzo.height);
-      gl.uniform1f(u.t, quieto ? 26 : (ahora - t0) / 1000 + 14);
-      gl.uniform1f(u.intro, k);
-      gl.uniform2f(u.m, raton.x, raton.y);
-      var e = Math.max(0, Math.min(1, (lienzo.width / lienzo.height - .7) / .7)); e = e * e * (3 - 2 * e);
-      gl.uniform1f(u.R, .62 + 2.58 * e); gl.uniform1f(u.tr, .52 - .06 * e);
-      var ancho = Math.max(0, Math.min(1, (lienzo.width / lienzo.height - 1.7) / .7));
-      gl.uniform1f(u.cy, cy - .03 * (1 - e) - .07 * ancho); gl.uniform1f(u.a0b, a0 * (1 + .55 * (1 - e)));
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!quieto) requestAnimationFrame(cuadro);
-    }
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && inicio === null) inicio = performance.now(); }).observe(lienzo);
-    window.addEventListener('resize', function () { if (quieto) requestAnimationFrame(cuadro); });
-    requestAnimationFrame(cuadro);
+  /* Recorrido por actos: cuatro lugares y, después, los cuatro sistemas en uso */
+  var rec = document.getElementById('recorrido'), planos = $('.plano'), pies = $('.pie-acto'), marcas = $('.costado i');
+  var capas = $('.capa'), sombra = document.getElementById('sombra'), esc = document.querySelector('.escenario'), anchoAntes = window.innerWidth;
+  var riel = document.querySelector('.avance .riel'), cuenta = document.getElementById('cuenta'), nota = document.getElementById('nota-v');
+  var enlaces = $('.nav ul a'), NP = 8, NF = 5, actoVisto = -1, escala = 1, movil = false;
+  var xObj = 0, xAct = -1, demoViva = -1, ultimoCuadro = 0;
+  var suav = function (v) { v = lim(v); return v * v * (3 - 2 * v); };
+  var id = function (s) { return document.getElementById(s); };
+  var pesos = function (n) { return '$' + n.toLocaleString('es-CL'); };
+  function medirPlano() {
+    movil = window.innerWidth <= 760;
+    escala = movil ? 1 : Math.min(window.innerWidth * .52 / 780, window.innerHeight * .72 / 560);
   }
-  $('canvas[data-horizonte]').forEach(function (l) {
-    if (l.dataset.horizonte === 'portada') horizonte(l, -.265, .13); else horizonte(l, -.36, -.15);
+
+  /* Videos: uno por escena. El cuadro que se ve depende solo de la posición de la página,
+     así el video nunca se adelanta ni se atrasa respecto del desplazamiento */
+  var FUNDE = .24;
+  var cines = $('.cine').map(function (el) { return { el: el, listo: false, t: 0, dur: 0 }; });
+  function pasoCine(c) {
+    var v = c.el;
+    if (!c.listo || v.seeking) return;
+    var meta = Math.max(.02, Math.min(c.dur - .06, c.t));
+    if (Math.abs(v.currentTime - meta) > .03) v.currentTime = meta;
+  }
+  function cargarCine() {
+    var red = navigator.connection || {};
+    if (quieto || red.saveData) return;
+    if (window.innerWidth <= 760) { cargarRepro(); return; }
+    var uno = function (n) {
+      var c = cines[n];
+      if (!c) return;
+      var v = c.el;
+      fetch(v.getAttribute('data-src')).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        var medido = function () { if (c.listo || !(v.duration > 0)) return; c.dur = v.duration; c.listo = true; xAct = -1; };
+        var visto = function () { medido(); if (c.listo && v.readyState >= 2) v.classList.add('lista'); };
+        v.addEventListener('loadedmetadata', medido);
+        ['loadeddata', 'canplay', 'seeked'].forEach(function (ev) { v.addEventListener(ev, visto); });
+        v.src = URL.createObjectURL(b); v.load();
+        uno(n + 1);
+      }).catch(function () { uno(n + 1); });
+    };
+    uno(0);
+  }
+  /* Celular: mover un video cuadro a cuadro con el dedo se ve entrecortado, así que cada escena se reproduce
+     sola al entrar y el desplazamiento solo gobierna el paso de una escena a otra. Solo quedan cargadas la
+     escena actual y sus vecinas, para no pedirle al teléfono ocho decodificadores a la vez */
+  var repro = false, nada = function () {};
+  function tocar(v) { try { var p = v.play(); if (p && p.catch) p.catch(nada); } catch (e) {} }
+  function reproducir(c) {
+    var v = c.el;
+    if (!c.puesto) return;
+    if (v.ended || (v.duration > 0 && v.currentTime > v.duration - .15)) v.currentTime = 0;
+    v.defaultPlaybackRate = v.playbackRate = .8;
+    tocar(v);
+  }
+  function cargarRepro() {
+    repro = true;
+    cines.forEach(function (c) {
+      var v = c.el;
+      ['loadeddata', 'playing'].forEach(function (ev) { v.addEventListener(ev, function () { if (c.puesto && v.readyState >= 2) v.classList.add('lista'); }); });
+    });
+    /* se cargan de a uno y quedan puestos: mientras el dedo mueve la página no se carga ni se suelta nada */
+    var baja = function (n) {
+      var c = cines[n];
+      if (!c) return;
+      fetch(c.el.getAttribute('data-src').replace('web/', 'web/m-')).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+        .then(function (b) {
+          c.url = URL.createObjectURL(b);
+          if (apilado) { c.puesto = true; c.el.src = c.url; c.el.load(); if (c.quiere) reproducir(c); }
+          setTimeout(function () { baja(n + 1); }, 200);
+        }).catch(function () { baja(n + 1); });
+    };
+    baja(0);
+    ['touchend', 'click'].forEach(function (ev) {
+      window.addEventListener(ev, function () { cines.forEach(function (c) { if (c.quiere && c.el.paused && !c.el.ended) tocar(c.el); }); }, { passive: true });
+    });
+  }
+  function pasoRepro(c, i) {
+    if (!c.url) return;
+    var v = c.el, rel = xAct - i, quieta = xAct - Math.floor(xAct) < 1 - TC - .04;
+    if (!c.puesto && rel > -2.2 && rel < 1.6 && (quieta || rel > -1)) { c.puesto = true; v.src = c.url; v.load(); }
+    else if (c.puesto && quieta && (rel < -3.2 || rel > 2.6)) { c.puesto = false; c.quiere = false; v.classList.remove('lista'); v.removeAttribute('src'); v.load(); return; }
+    if (!c.puesto) return;
+    var activo = rel > -TC && rel < 1 - TC * .4;
+    if (activo && !c.quiere) {
+      c.quiere = true;
+      if (v.ended || (v.duration > 0 && v.currentTime > v.duration - .15)) v.currentTime = 0;
+      v.defaultPlaybackRate = v.playbackRate = .8;
+      tocar(v);
+    } else if (!activo && c.quiere) {
+      c.quiere = false; v.pause();
+      if (rel >= 1) { try { v.currentTime = 0; } catch (e) {} }
+    }
+  }
+
+  /* Demostraciones: cada una corre sola al entrar y responde a los clics */
+  function demo(d) {
+    d.t = [];
+    d.luego = function (f, ms) { d.t.push(setTimeout(f, ms)); };
+    d.parar = function () { d.t.forEach(clearTimeout); d.t = []; d.ocup = false; };
+    d.salir = d.salir || function () { d.parar(); };
+    return d;
+  }
+  var huella = id('huella'), hTxt = id('huella-txt'), hSub = id('huella-sub'), lMarcas = id('marcas'), presentes = id('presentes');
+  var MARCAS = [['Químico farmacéutico', '08:57', 'A la hora', 1], ['Auxiliar de farmacia', '09:00', 'A la hora', 1], ['Auxiliar de farmacia', '09:14', 'Atraso 14 min', 0], ['Cajera', '13:58', 'Turno tarde', 1]];
+  var dMarca = demo({
+    n: 0,
+    marcar: function () {
+      var d = this;
+      if (d.ocup) return;
+      if (d.n >= MARCAS.length) { d.n = 0; lMarcas.innerHTML = ''; presentes.textContent = '0 de 4 presentes'; }
+      d.ocup = true; huella.classList.remove('ok'); huella.classList.add('leyendo'); hTxt.textContent = 'Leyendo la huella…';
+      d.luego(function () {
+        var m = MARCAS[d.n++];
+        huella.classList.remove('leyendo'); huella.classList.add('ok');
+        hTxt.textContent = 'Huella reconocida'; hSub.textContent = m[0] + ' · entrada ' + m[1];
+        lMarcas.insertAdjacentHTML('afterbegin', '<div class="fila-m"><span>' + m[0] + '</span><span class="m">' + m[1] + '</span><span class="chip ' + (m[3] ? 'si' : 'no') + '">' + m[2] + '</span></div>');
+        presentes.textContent = d.n + ' de 4 presentes';
+        d.luego(function () {
+          huella.classList.remove('ok'); d.ocup = false; hTxt.textContent = 'Apoya el dedo para marcar';
+          if (d.auto) d.luego(function () { d.marcar(); }, d.n >= MARCAS.length ? 3200 : 1300);
+        }, 1300);
+      }, 900);
+    },
+    entrar: function () { var d = this; d.auto = true; d.luego(function () { d.marcar(); }, 700); },
+    salir: function () { this.parar(); huella.classList.remove('leyendo', 'ok'); hTxt.textContent = 'Apoya el dedo para marcar'; }
   });
+  huella.addEventListener('click', function () { dMarca.auto = false; dMarca.marcar(); });
+
+  var cat = id('cat'), lineas = id('lineas'), estadoV = id('estado-v'), total = id('total'), red = id('red');
+  var PROD = [['Paracetamol 500 mg', 'L2406 · vence 08-2027', 1290], ['Losartán 50 mg', 'L2311 · vence 03-2028', 2990], ['Ibuprofeno 400 mg', 'L2502 · vence 11-2027', 1990], ['Omeprazol 20 mg', 'L2409 · vence 05-2028', 2490], ['Loratadina 10 mg', 'L2412 · vence 01-2028', 1790]];
+  cat.innerHTML = PROD.map(function (p, i) { return '<button type="button" data-i="' + i + '">' + p[0] + '<small>' + p[1] + '</small><em>' + pesos(p[2]) + '</em></button>'; }).join('');
+  var dFarma = demo({
+    venta: [], enLinea: true, folio: 18342, cola: 0, emitida: false,
+    pintar: function () {
+      var suma = 0;
+      lineas.innerHTML = this.venta.map(function (i) { suma += PROD[i][2]; return '<div><span>' + PROD[i][0] + '</span><span>' + pesos(PROD[i][2]) + '</span></div>'; }).join('') || '<p class="vacio">Toca un producto para agregarlo a la venta.</p>';
+      total.textContent = pesos(suma);
+    },
+    aviso: function (texto, clase) { estadoV.textContent = texto; estadoV.className = 'estado-v' + (clase ? ' ' + clase : ''); },
+    agregar: function (i) {
+      if (this.emitida) { this.venta = []; this.emitida = false; this.aviso(''); }
+      if (this.venta.length >= 4) this.venta.shift();
+      this.venta.push(i); this.pintar();
+      var b = cat.children[i]; b.classList.add('toque'); setTimeout(function () { b.classList.remove('toque'); }, 350);
+    },
+    emitir: function () {
+      if (!this.venta.length || this.emitida) return;
+      this.emitida = true;
+      if (this.enLinea) { this.folio++; this.aviso('Boleta electrónica N° ' + this.folio.toLocaleString('es-CL') + ' emitida ante el SII.', 'ok'); }
+      else { this.cola++; this.aviso('Venta guardada sin internet. La boleta se envía al SII cuando vuelva la conexión.', 'cola'); }
+    },
+    cambiarRed: function () {
+      this.enLinea = !this.enLinea;
+      red.textContent = this.enLinea ? 'Con internet' : 'Sin internet'; red.classList.toggle('off', !this.enLinea);
+      if (this.enLinea && this.cola) { this.aviso('Volvió la conexión: ' + this.cola + (this.cola === 1 ? ' boleta enviada' : ' boletas enviadas') + ' al SII.', 'ok'); this.cola = 0; }
+    },
+    ronda: function () {
+      var d = this;
+      [1, 0, 3].forEach(function (i, n) { d.luego(function () { d.agregar(i); }, 700 + n * 850); });
+      d.luego(function () { d.emitir(); }, 3600);
+      d.luego(function () { if (d.auto) d.ronda(); }, 7200);
+    },
+    entrar: function () { this.auto = true; this.pintar(); this.ronda(); }
+  });
+  dFarma.pintar();
+  cat.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dFarma.auto = false; dFarma.parar(); dFarma.agregar(+b.getAttribute('data-i')); });
+  id('emitir').addEventListener('click', function () { dFarma.auto = false; dFarma.parar(); dFarma.emitir(); });
+  red.addEventListener('click', function () { dFarma.auto = false; dFarma.parar(); dFarma.cambiarRed(); });
+
+  var chat = id('chat'), preguntas = id('preguntas'), KP = { sola: 0, enlace: 0, persona: 0 };
+  var CONV = [
+    ['¿Tienen losartán de 50?', 'Sí, tenemos <b>Losartán 50 mg, 30 comprimidos, a $2.990</b>. Te dejo el enlace de la tienda para comprarlo con despacho o retiro.', ['sola', 'enlace']],
+    ['¿Despachan hoy a La Florida?', 'Si compras <b>antes de las 12 sale hoy mismo</b>. El despacho a La Florida cuesta $4.000.', ['sola']],
+    ['¿Qué dosis le doy a mi hijo de 4 años?', 'Ahí no te puedo orientar: la dosis la indica su pediatra. Le aviso a la químico farmacéutica para que te escriba.', ['persona']]
+  ];
+  preguntas.innerHTML = CONV.map(function (c, i) { return '<button type="button" data-i="' + i + '">' + c[0] + '</button>'; }).join('');
+  function burbuja(clase, html) {
+    var p = document.createElement('p'); p.className = clase; p.innerHTML = html; chat.appendChild(p);
+    while (chat.children.length > 4) chat.removeChild(chat.firstChild);
+    return p;
+  }
+  var dTienda = demo({
+    i: 0,
+    preguntar: function (n) {
+      var d = this, c = CONV[n];
+      if (d.ocup) return;
+      d.ocup = true; burbuja('cli', c[0]);
+      d.luego(function () {
+        var p = burbuja('age tec', 'escribiendo…');
+        d.luego(function () {
+          p.className = 'age'; p.innerHTML = c[1];
+          c[2].forEach(function (k) { KP[k]++; id('k-' + k).textContent = KP[k]; });
+          d.ocup = false; d.i = (n + 1) % CONV.length;
+          if (d.auto) d.luego(function () { d.preguntar(d.i); }, 2400);
+        }, 1300);
+      }, 500);
+    },
+    entrar: function () { var d = this; d.auto = true; d.luego(function () { d.preguntar(d.i); }, 700); },
+    salir: function () { this.parar(); $('.tec', chat).forEach(function (p) { chat.removeChild(p); }); }
+  });
+  preguntas.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dTienda.auto = false; dTienda.parar(); $('.tec', chat).forEach(function (p) { chat.removeChild(p); }); dTienda.preguntar(+b.getAttribute('data-i')); });
+
+  var tabs = id('tabs'), lic = id('lic'), reparto = id('reparto').children;
+  var ROT = { postular: 'Por postular', curso: 'En curso', ganadas: 'Ganadas', perdidas: 'Perdidas' }, ORDEN = ['postular', 'curso', 'ganadas', 'perdidas'], LIC;
+  function licInicial() {
+    return {
+      postular: [['Portal de trámites en línea con Clave Única', '54 páginas de bases leídas · se puede cumplir'], ['Sistema de agendamiento para un consultorio', '67 páginas de bases leídas · se puede cumplir'], ['Gestión documental para un municipio', '48 páginas de bases leídas · se puede cumplir']],
+      curso: [['Sitio web institucional', 'Oferta enviada · cierra en 3 días'], ['Sistema de inventario de bodega', 'En evaluación'], ['Mantención de plataforma de permisos', 'En evaluación']],
+      ganadas: [['Tablero de reportes de gestión', 'Adjudicada · mejor puntaje técnico'], ['Migración de datos de un sistema antiguo', 'Adjudicada · mejor precio']],
+      perdidas: [['Aplicación móvil de atención', 'Segundo lugar de cinco · perdida por precio'], ['Mesa de ayuda con dotación presencial', 'Descartada antes de ofertar: exige presencia diaria']]
+    };
+  }
+  var dRadar = demo({
+    tab: 'postular',
+    pintar: function () {
+      var d = this;
+      tabs.innerHTML = ORDEN.map(function (k) { return '<button type="button" data-t="' + k + '"' + (k === d.tab ? ' class="on"' : '') + '><b>' + LIC[k].length + '</b><span>' + ROT[k] + '</span></button>'; }).join('');
+      ORDEN.forEach(function (k, n) { reparto[n].style.flexGrow = LIC[k].length || .1; });
+      lic.innerHTML = LIC[d.tab].map(function (l, i) {
+        return '<div class="fila-l"><span><b>' + l[0] + '</b><small>' + l[1] + '</small></span>' +
+          (d.tab === 'postular' ? '<button type="button" data-p="' + i + '">Postular</button>' : '<span class="chip ' + (d.tab === 'ganadas' ? 'gan' : d.tab === 'curso' ? 'si' : 'no') + '">' + ROT[d.tab] + '</span>') + '</div>';
+      }).join('') || '<p class="vacio">Nada por postular: todo lo que se puede cumplir ya está enviado.</p>';
+    },
+    ver: function (k) { this.tab = k; this.pintar(); },
+    postular: function (i) {
+      var d = this, fila = lic.children[i], l = LIC.postular[i];
+      if (d.ocup || d.tab !== 'postular' || !l) return;
+      d.ocup = true; fila.classList.add('yendo');
+      var b = fila.querySelector('button');
+      ['Bases leídas', 'Oferta armada', 'Enviada'].forEach(function (txt, n) { d.luego(function () { b.textContent = txt; }, n * 750); });
+      d.luego(function () {
+        LIC.postular.splice(i, 1); LIC.curso.unshift([l[0], 'Oferta enviada hoy']);
+        d.ocup = false; d.ver('curso');
+      }, 2500);
+    },
+    ronda: function () {
+      var d = this;
+      d.luego(function () { d.postular(0); }, 1100);
+      d.luego(function () { d.ver('ganadas'); }, 6200);
+      d.luego(function () { d.ver('perdidas'); }, 8800);
+      d.luego(function () { if (!LIC.postular.length) LIC = licInicial(); d.ver('postular'); if (d.auto) d.ronda(); }, 11400);
+    },
+    entrar: function () { this.auto = true; this.ver('postular'); this.ronda(); }
+  });
+  LIC = licInicial(); dRadar.pintar();
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dRadar.auto = false; dRadar.parar(); dRadar.ver(b.getAttribute('data-t')); });
+  lic.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dRadar.auto = false; dRadar.parar(); dRadar.postular(+b.getAttribute('data-p')); });
+  var DEMOS = [dMarca, dFarma, dTienda, dRadar];
+
+  /* Celular: las escenas se arman como páginas apiladas. El navegador las mueve por su cuenta, a la velocidad exacta del dedo
+     y con su propia inercia; el guion solo decide qué video corre y qué demostración está activa */
+  var apilado = false, pila = null, escenasM = [], actM = -2, demoM = -1;
+  function apilar() {
+    apilado = true;
+    rec.classList.add('apilado');
+    pila = document.createElement('div'); pila.className = 'pila';
+    escenasM = capas.map(function (capa, i) {
+      var s = document.createElement('section'); s.className = 'escena-m' + (i >= 4 ? ' con-demo' : '');
+      capa.style.visibility = 'visible'; capa.style.opacity = 1; capa.style.transform = 'none';
+      s.appendChild(capa);
+      var v = document.createElement('div'); v.className = 'velo-m'; s.appendChild(v);
+      if (i >= 4) { var p = planos[i - 4]; p.style.opacity = 1; p.style.visibility = 'visible'; p.style.transform = 'none'; p.classList.add('viva'); s.appendChild(p); }
+      var pm = document.createElement('div'); pm.className = 'pies-m'; pies[i].classList.add('on'); pm.appendChild(pies[i]); s.appendChild(pm);
+      if (i >= 4) { var n = document.createElement('p'); n.className = 'nota-m'; n.textContent = nota.textContent; s.appendChild(n); }
+      pila.appendChild(s);
+      return s;
+    });
+    rec.insertBefore(pila, esc);
+  }
+  function seguirPila() {
+    var H = escenasM[0].offsetHeight, paso = H + parseFloat(getComputedStyle(escenasM[0]).marginBottom);
+    var y = -pila.getBoundingClientRect().top, a = Math.floor((y + H * .5) / paso);
+    if (y < -H || y > pila.offsetHeight) a = -1; else a = Math.max(0, Math.min(NP - 1, a));
+    if (a !== actM) {
+      actM = a;
+      cines.forEach(function (c, i) { c.quiere = i === a; if (i === a) reproducir(c); else if (c.puesto) c.el.pause(); });
+      var ancla = id('construido'); if (ancla) ancla.style.setProperty('top', (4 * paso) + 'px', 'important');
+    }
+    var d = a >= 4 && y >= a * paso - H * .15 ? a - 4 : -1;
+    if (d !== demoM) { if (demoM >= 0) DEMOS[demoM].salir(); demoM = d; if (d >= 0) DEMOS[d].entrar(); }
+  }
+  /* (anterior, ya sin uso en celular) cada escena sube desde abajo siguiendo al dedo y tapa a la anterior; el texto y la ventana viajan con ella.
+     Todo depende solo de la posición de la página, sin retardo ni animaciones por tiempo */
+  var TC = .5;
+  function pintarCel(x) {
+    var H = esc.offsetHeight, viva = -1;
+    capas.forEach(function (el, i) {
+      var rel = x - i, visible = rel > -1.2 && rel < 1.001;
+      el.style.visibility = visible ? 'visible' : 'hidden';
+      if (!visible) return;
+      var e = i === 0 ? 1 : lim((rel + TC) / TC);
+      el.style.opacity = 1;
+      el.style.transform = 'translate3d(0,' + ((1 - e) * H).toFixed(1) + 'px,0)';
+    });
+    sombra.style.opacity = (.22 * suav((x - 2) / .3) + .2 * suav((x - 4) / .3)).toFixed(3);
+    planos.forEach(function (el, n) {
+      var rel = x - 4 - n, e = lim((rel + TC) / TC), s = n === planos.length - 1 ? 0 : lim((rel - (1 - TC)) / TC);
+      var op = rel <= -1.2 ? 0 : 1 - lim(s / .5);
+      el.style.opacity = op.toFixed(3);
+      el.style.visibility = op > .01 ? 'visible' : 'hidden';
+      var activa = op > .6 && e > .85;
+      el.classList.toggle('viva', activa);
+      if (activa) viva = n;
+      el.style.transform = 'translate3d(0,' + ((1 - e) * H - s * H * .3).toFixed(1) + 'px,0)';
+    });
+    if (viva !== demoViva) { if (demoViva >= 0) DEMOS[demoViva].salir(); demoViva = viva; if (viva >= 0) DEMOS[viva].entrar(); }
+    pies.forEach(function (el, k) {
+      var rel = x - k, e = k === 0 ? 1 : lim((rel + TC) / TC), s = k === NP - 1 ? 0 : lim((rel - (1 - TC)) / TC);
+      var op = lim((e - .35) / .5) * (1 - lim(s / .45));
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = 'translate3d(0,' + ((1 - e) * H * .5 - s * H * .22).toFixed(1) + 'px,0)';
+      el.classList.toggle('on', op > .5);
+    });
+    var acto = Math.min(NF - 1, Math.floor(x + TC * .5));
+    if (acto !== actoVisto) {
+      actoVisto = acto;
+      cuenta.textContent = '0' + (acto + 1) + ' / 0' + NF;
+      nota.classList.toggle('on', acto === NF - 1);
+    }
+    riel.style.setProperty('--p', (x / NP).toFixed(3));
+  }
+  /* Pinta el escenario para el avance x (0 a 8) */
+  function pintar(x) {
+    if (movil) { pintarCel(x); return; }
+    var k = Math.min(NP - 1, Math.floor(x)), q = lim(x - k);
+    /* escenas: la que entra se funde encima mientras la que sale se acerca, como si la cámara la atravesara */
+    capas.forEach(function (el, i) {
+      var rel = x - i, visible = rel > -FUNDE && rel < 1.001;
+      el.style.visibility = visible ? 'visible' : 'hidden';
+      if (!visible) return;
+      var entra = i === 0 ? 1 : suav((rel + FUNDE) / FUNDE), sale = i === capas.length - 1 ? 0 : suav((rel - (1 - FUNDE)) / FUNDE);
+      el.style.opacity = entra.toFixed(3);
+      el.style.transform = 'scale(' + (1 + .14 * (1 - entra) + .05 * lim(rel) + .42 * sale * sale).toFixed(4) + ')';
+      cines[i].t = cines[i].dur * lim((rel + FUNDE * .5) / (1 + FUNDE * .5));
+    });
+    sombra.style.opacity = (.22 * suav((x - 2) / .3) + .2 * suav((x - 4) / .3)).toFixed(3);
+    var viva = -1;
+    planos.forEach(function (el, n) {
+      var d = x - 4 - n, entra = suav((d + .1) / .22), sale = n === planos.length - 1 ? 0 : lim((d - .86) / .12), op = entra * (1 - sale);
+      el.style.opacity = op.toFixed(3);
+      el.style.visibility = op > .01 ? 'visible' : 'hidden';
+      el.classList.toggle('viva', op > .6);
+      if (op > .6) viva = n;
+      var s = escala * (.92 + .08 * entra + .04 * sale);
+      el.style.transform = 'translateY(' + ((1 - entra) * 60 - sale * 40).toFixed(1) + 'px) ' + (movil ? '' : 'rotateY(' + (-7 * (1 - entra)).toFixed(2) + 'deg) ') + 'scale(' + s.toFixed(4) + ')';
+    });
+    if (viva !== demoViva) { if (demoViva >= 0) DEMOS[demoViva].salir(); demoViva = viva; if (viva >= 0) DEMOS[viva].entrar(); }
+    var pie = k === 0 ? (q < .6 ? 0 : -1) : (q > .06 && (q < .76 || k === NP - 1) ? k : -1);
+    pies.forEach(function (el, n) { el.classList.toggle('on', n === pie); });
+    var acto = Math.min(k, NF - 1);
+    if (acto !== actoVisto) {
+      actoVisto = acto;
+      marcas.forEach(function (m, n) { m.classList.toggle('on', n === acto); });
+      cuenta.textContent = '0' + (acto + 1) + ' / 0' + NF;
+      nota.classList.toggle('on', acto === NF - 1);
+    }
+    riel.style.setProperty('--p', (x / NP).toFixed(3));
+  }
+  /* El desplazamiento fija la meta; el escenario la alcanza suavemente en cada cuadro */
+  function recorrido() {
+    var r = rec.getBoundingClientRect(), total = r.height - esc.offsetHeight;
+    xObj = lim(-r.top / total) * NP;
+    var medio = window.innerHeight * .5, donde = '';
+    if (r.bottom > medio) donde = xObj >= 4 ? 'construido' : '';
+    else ['servicios', 'proceso', 'comprar'].forEach(function (s) { if (id(s).getBoundingClientRect().top < medio) donde = s; });
+    if (id('contacto').getBoundingClientRect().top < medio) donde = '';
+    enlaces.forEach(function (a) { a.classList.toggle('aqui', a.getAttribute('href') === '#' + donde); });
+  }
+  var ticAntes = 0, deslizar = null;
+  function tic() {
+    if (apilado) return;
+    var ahora = performance.now();
+    if (deslizar) { deslizar(ahora); recorrido(); }
+    var dt = Math.min(100, ahora - ticAntes), d = xObj - xAct;
+    ticAntes = ahora;
+    if (movil) { if (d !== 0) { xAct = xObj; pintar(xAct); } }
+    else if (xAct < 0 || quieto || Math.abs(d) > 1.6) { xAct = xObj; pintar(xAct); }
+    else if (Math.abs(d) > .0006) { xAct += d * (1 - Math.exp(-dt / 90)); pintar(xAct); }
+    else if (d !== 0) { xAct = xObj; pintar(xAct); }
+    if (repro) cines.forEach(pasoRepro);
+    else cines.forEach(function (c, i) { var rel = xAct - i; if (rel > -FUNDE - .05 && rel < 1.05) pasoCine(c); });
+  }
+  function cuadro() { ultimoCuadro = performance.now(); tic(); requestAnimationFrame(cuadro); }
 
   /* Navegación */
   var nav = document.querySelector('.nav');
-  function alDesplazar() { nav.classList.toggle('baja', window.scrollY > 40); manifiesto(); ruta(); }
+  function alDesplazar() { nav.classList.toggle('baja', window.scrollY > 40); if (apilado) seguirPila(); else recorrido(); manifiesto(); }
 
   /* Apariciones */
   var obs = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); } });
   }, { threshold: .14, rootMargin: '0px 0px -6% 0px' });
   $('.rv').forEach(function (el) { obs.observe(el); });
-
-  /* Vitrina de sistemas */
-  var fichas = $('.ficha'), paneles = $('.panel'), rutaV = document.getElementById('ruta-ventana');
-  var rutas = ['yafarma / punto de venta', 'yamarca / asistencia', 'radar / oportunidades', 'agente / whatsapp'];
-  var actual = 0, reloj = null, GIRO = 7000;
-  function contar(panel) {
-    $('[data-cuenta]', panel).forEach(function (b) {
-      var fin = +b.dataset.cuenta, i0 = performance.now();
-      if (quieto) return;
-      (function paso(ah) {
-        var k = Math.min(1, (ah - i0) / 1100); k = 1 - Math.pow(1 - k, 3);
-        b.textContent = Math.round(fin * k).toLocaleString('es-CL');
-        if (k < 1) requestAnimationFrame(paso);
-      })(i0);
-    });
-  }
-  function mostrar(i, manual) {
-    actual = i;
-    fichas.forEach(function (f, n) { f.classList.remove('activa'); f.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
-    paneles.forEach(function (p, n) { p.classList.toggle('activo', n === i); });
-    void fichas[i].offsetWidth; fichas[i].classList.add('activa');
-    rutaV.textContent = rutas[i]; contar(paneles[i]);
-    document.getElementById('detalle-movil').innerHTML = fichas[i].querySelector('.mas > div').innerHTML;
-    clearTimeout(reloj);
-    if (!quieto) reloj = setTimeout(function () { mostrar((actual + 1) % fichas.length); }, manual ? GIRO * 2 : GIRO);
-  }
-  fichas.forEach(function (f, n) { f.addEventListener('click', function () { mostrar(n, true); }); });
-  var vitrina = document.querySelector('.vitrina');
-  new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { mostrar(0); o.disconnect(); } }, { threshold: .3 }).observe(vitrina);
-
-  var ventana = document.getElementById('ventana'), escena = ventana.parentNode;
-  escena.addEventListener('pointermove', function (e) {
-    var r = escena.getBoundingClientRect();
-    ventana.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg');
-    ventana.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 5 + 'deg');
-  });
-  escena.addEventListener('pointerleave', function () { ventana.style.removeProperty('--ry'); ventana.style.removeProperty('--rx'); });
-
-  /* Foco que sigue al puntero en las celdas */
-  var bento = document.getElementById('bento');
-  bento.addEventListener('pointermove', function (e) {
-    $('.celda', bento).forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-    });
-  });
 
   /* Manifiesto: las palabras se encienden al avanzar */
   var man = document.getElementById('manifiesto');
@@ -889,33 +1110,34 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
   function manifiesto() {
     var r = man.getBoundingClientRect(), alto = window.innerHeight;
     var k = (alto * .82 - r.top) / (r.height + alto * .36);
-    var n = Math.round(Math.max(0, Math.min(1, k)) * palabras.length);
+    var n = Math.round(lim(k) * palabras.length);
     palabras.forEach(function (w, i) { w.classList.toggle('on', i < n); });
   }
 
-  /* Ruta de trabajo: el punto avanza con el desplazamiento */
-  var rt = document.getElementById('ruta'), pasos = $('.paso', rt);
-  function ruta() {
-    var r = rt.getBoundingClientRect(), alto = window.innerHeight;
-    var k = Math.max(0, Math.min(1, (alto * .86 - r.top) / (alto * .5)));
-    if (window.innerWidth <= 760) k = Math.max(0, Math.min(1, (alto * .62 - r.top) / r.height));
-    if (quieto) k = 1;
-    rt.style.setProperty('--p', k.toFixed(3));
-    pasos.forEach(function (p, i) { p.classList.toggle('on', k >= i / 4 + .06); });
-  }
-
-  /* Botón con imán */
-  $('.iman').forEach(function (b) {
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * .18 + 'px,' + (e.clientY - r.top - r.height / 2) * .28 + 'px)';
-    });
-    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-  });
+  /* Rueda del mouse: la página se desliza hacia la meta en vez de saltar por muescas */
+  var meta = 0, pos = 0, desliza = false, antes = 0;
+  deslizar = function (ahora) {
+    if (!desliza) return;
+    var dt = Math.min(100, ahora - antes); antes = ahora;
+    pos += (meta - pos) * (1 - Math.exp(-dt / 170));
+    if (Math.abs(meta - pos) < .5) { pos = meta; desliza = false; }
+    window.scrollTo({ top: pos, behavior: 'instant' });
+  };
+  if (!quieto) window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || (e.target.closest && e.target.closest('textarea'))) return;
+    e.preventDefault();
+    var paso = e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? window.innerHeight : 1);
+    if (!desliza) meta = pos = window.scrollY;
+    meta = Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, meta + paso));
+    if (!desliza) { desliza = true; antes = performance.now(); }
+  }, { passive: false });
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, function () { desliza = false; }, { passive: true }); });
 
   window.addEventListener('scroll', alDesplazar, { passive: true });
-  window.addEventListener('resize', alDesplazar);
-  alDesplazar();
+  window.addEventListener('resize', function () { medirPlano(); if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; xAct = -1; } alDesplazar(); });
+  medirPlano(); if (movil) apilar(); alDesplazar(); tic();
+  requestAnimationFrame(cuadro); setInterval(function () { if (performance.now() - ultimoCuadro > 300) tic(); }, 120);
+  if (document.readyState === 'complete') cargarCine(); else window.addEventListener('load', cargarCine);
 })();
 </script>
 </body>
