@@ -151,6 +151,17 @@ td.m{font-family:var(--mono);font-size:12px;color:var(--tenue)}
 .activo .barras i,.visto .barras i{transform:none}
 .dias{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--tenue)}
 .p-radar{grid-template-columns:1fr}
+.p-wsp{grid-template-columns:1fr 290px}
+.p-wsp .cuerpo+.cuerpo{border-left:1px solid var(--linea)}
+.chat{display:flex;flex-direction:column;gap:9px}
+.chat p{max-width:84%;margin:0;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.45}
+.chat .cli{align-self:flex-end;background:rgba(47,111,237,.3);border:1px solid rgba(47,111,237,.55);color:#fff;border-bottom-right-radius:4px}
+.chat .age{align-self:flex-start;background:rgba(133,183,235,.08);border:1px solid var(--linea);color:#dbe7f7;border-bottom-left-radius:4px}
+.chat .age b{font-weight:500;color:#fff}
+.reglas{display:grid;gap:0}
+.reglas div{display:grid;gap:6px;padding:13px 0;border-top:1px solid var(--linea);font-size:13px;color:#cfe0f6}
+.reglas div:first-child{border-top:0;padding-top:0}
+.reglas .chip{justify-self:start}
 .embudo{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--linea);border-radius:14px;overflow:hidden}
 .embudo div{padding:15px 16px;border-left:1px solid var(--linea);background:rgba(133,183,235,calc(var(--k)*.035))}
 .embudo div:first-child{border-left:0}
@@ -278,7 +289,7 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
   .compromisos,.pasos{grid-template-columns:1fr 1fr}
 
   .ventana{height:auto;min-height:540px}
-  .p-ya,.p-marca{grid-template-columns:1fr}.lateral{display:none}
+  .p-ya,.p-marca,.p-wsp{grid-template-columns:1fr}.lateral{display:none}
   .sec{padding:96px 0}
 }
 .detalle-movil{display:none;margin-top:18px}
@@ -337,7 +348,8 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
   .total{padding:12px;gap:10px}
   .total b{font-size:21px}
   .total a{height:36px;padding:0 12px;font-size:12.5px;white-space:nowrap}
-  .p-marca .cuerpo+.cuerpo{display:none}
+  .p-marca .cuerpo+.cuerpo,.p-wsp .cuerpo+.cuerpo{display:none}
+  .ficha .largo,.chat p:nth-child(n+5){display:none}
   .chip{height:22px;padding:0 8px;font-size:10.5px}
   .embudo{grid-template-columns:1fr}
   .embudo div{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border-left:0;border-top:1px solid var(--linea)}
@@ -449,7 +461,7 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
   <div class="c">
     <span class="rotulo mono rv">Lo construido</span>
     <h2 class="titulo rv" style="--r:.08s">Sistemas que ya trabajan <br><em>todos los días.</em></h2>
-    <p class="plomo rv" style="--r:.16s">El fundador de Nauka diseñó, construyó y opera estas plataformas. Hoy emiten boletas ante el SII, controlan inventario por lote y registran la asistencia del personal en farmacias.</p>
+    <p class="plomo rv" style="--r:.16s">El fundador de Nauka diseñó, construyó y opera estas plataformas. Hoy emiten boletas ante el SII, controlan inventario por lote, registran la asistencia del personal y atienden a los clientes por WhatsApp en farmacias.</p>
 
     <div class="vitrina rv" style="--r:.1s">
       <div class="fichas" role="tablist" aria-label="Sistemas construidos">
@@ -467,6 +479,11 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
           <small>Lectura de licitaciones</small><strong>Radar</strong>
           <span class="mas"><div><p>La herramienta con que Nauka lee Mercado Público antes de ofertar.</p>
           <ul><li>Sincroniza licitaciones y Compras Ágiles</li><li>Lee bases en PDF, Word y documentos escaneados</li><li>Detecta los requisitos que impiden cumplir</li></ul></div></span>
+        </button>
+        <button class="ficha" role="tab" aria-selected="false" data-panel="3">
+          <small>Atención por WhatsApp</small><strong>Agente<span class="largo"> farmacéutico</span></strong>
+          <span class="mas"><div><p>Un agente de inteligencia artificial que atiende el WhatsApp de la farmacia.</p>
+          <ul><li>Responde stock y precio con el enlace al producto</li><li>Calcula el despacho por comuna y dice si llega hoy</li><li>No indica dosis ni vende sin receta: avisa a una persona</li><li>Reconoce a proveedores y a otros bots, y no les responde</li></ul></div></span>
         </button>
       </div>
 
@@ -530,6 +547,29 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
                 <div><span>Curso de análisis de datos para funcionarios</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">19 páginas</span><span class="chip si">Se puede cumplir</span></div>
                 <div><span>Soporte de sistemas con jornada completa en dependencias</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">85 páginas</span><span class="chip no">Exige jornada completa</span></div>
                 <div><span>Portal de trámites en línea con Clave Única</span><span class="m" style="font-family:var(--mono);font-size:12px;color:var(--tenue)">54 páginas</span><span class="chip si">Se puede cumplir</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel p-wsp" role="tabpanel">
+            <div class="cuerpo">
+              <div class="cab"><b>Conversación</b><span class="chip">WhatsApp de la farmacia</span></div>
+              <div class="chat">
+                <p class="cli">Hola, tienen losartán de 50?</p>
+                <p class="age">Hola, buenos días. Sí, tenemos <b>Losartán 50 mg, 30 comprimidos, a $1.000</b>. Te dejo el enlace para comprarlo con despacho o retiro en tienda.</p>
+                <p class="cli">Lo necesito para hoy, soy de La Florida</p>
+                <p class="age">Si lo compras <b>antes de las 12 sale hoy mismo</b>. El despacho a La Florida cuesta $4.000.</p>
+                <p class="cli">Y cuánto le doy a mi hijo de 4 años?</p>
+                <p class="age">Ahí no te puedo orientar: la dosis te la tiene que indicar su pediatra. Con la compra sí te ayudo cuando quieras.</p>
+              </div>
+            </div>
+            <div class="cuerpo">
+              <div class="cab"><b>Cómo decide</b></div>
+              <div class="reglas">
+                <div><span>Stock, precio y despacho</span><span class="chip si">Responde solo</span></div>
+                <div><span>Dosis e indicaciones médicas</span><span class="chip no">No orienta</span></div>
+                <div><span>Venta sin receta o reclamo</span><span class="chip">Avisa a una persona</span></div>
+                <div><span>Proveedores y otros bots</span><span class="chip no">No responde</span></div>
               </div>
             </div>
           </div>
@@ -798,7 +838,7 @@ form small{color:rgba(190,212,240,.55);font-size:12.5px}
 
   /* Vitrina de sistemas */
   var fichas = $('.ficha'), paneles = $('.panel'), rutaV = document.getElementById('ruta-ventana');
-  var rutas = ['yafarma / punto de venta', 'yamarca / asistencia', 'radar / oportunidades'];
+  var rutas = ['yafarma / punto de venta', 'yamarca / asistencia', 'radar / oportunidades', 'agente / whatsapp'];
   var actual = 0, reloj = null, GIRO = 7000;
   function contar(panel) {
     $('[data-cuenta]', panel).forEach(function (b) {
