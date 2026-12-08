@@ -344,9 +344,11 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   .recorrido.apilado{height:auto}
   .recorrido.apilado .escenario{display:none}
   .pila{position:relative}
-  .escena-m{position:sticky;top:0;height:100vh;margin-bottom:30vh;overflow:hidden;background:#02050c;--pie:0px;box-shadow:0 -18px 44px rgba(0,0,0,.6)}
-  .velo-m{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,11,24,.55),rgba(5,11,24,0) 14%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%)}
-  .escena-m.con-demo .velo-m{background:linear-gradient(180deg,rgba(5,11,24,.55),rgba(5,11,24,0) 14%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%),rgba(3,7,16,.4)}
+  .escena-m{position:sticky;top:0;height:100vh;margin-bottom:30vh;background:#050b18;--pie:0px}
+  /* la escena que sube trae delante una franja que oscurece la anterior: el paso es un fundido, no un corte */
+  .escena-m+.escena-m::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:30vh;pointer-events:none;background:linear-gradient(180deg,rgba(5,11,24,0),rgba(5,11,24,.55) 45%,#050b18)}
+  .velo-m{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%)}
+  .escena-m.con-demo .velo-m{background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%),rgba(3,7,16,.4)}
   .pies-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 44px);width:calc(100% - 2*var(--margen))}
   .nota-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 14px);font-size:10.5px;color:rgba(190,212,240,.55)}
   .recorrido{height:640vh}
