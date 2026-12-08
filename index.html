@@ -344,9 +344,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   .recorrido.apilado{height:auto}
   .recorrido.apilado .escenario{display:none}
   .pila{position:relative}
-  .escena-m{position:sticky;top:0;height:100vh;margin-bottom:30vh;background:#050b18;--pie:0px}
-  /* la escena que sube trae delante una franja que oscurece la anterior: el paso es un fundido, no un corte */
-  .escena-m+.escena-m::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:30vh;pointer-events:none;background:linear-gradient(180deg,rgba(5,11,24,0),rgba(5,11,24,.55) 45%,#050b18)}
+  .escena-m{position:relative;height:100vh;overflow:hidden;background:#050b18;--pie:0px}
   .velo-m{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%)}
   .escena-m.con-demo .velo-m{background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%),rgba(3,7,16,.4)}
   .pies-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 44px);width:calc(100% - 2*var(--margen))}
@@ -980,17 +978,25 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     });
     rec.insertBefore(pila, esc);
   }
-  function seguirPila() {
-    var H = escenasM[0].offsetHeight, paso = H + parseFloat(getComputedStyle(escenasM[0]).marginBottom);
-    var y = -pila.getBoundingClientRect().top, a = Math.floor((y + H * .5) / paso);
-    if (y < -H || y > pila.offsetHeight) a = -1; else a = Math.max(0, Math.min(NP - 1, a));
-    if (a !== actM) {
-      actM = a;
-      cines.forEach(function (c, i) { c.quiere = i === a; if (i === a) reproducir(c); else if (c.puesto) c.el.pause(); });
-      var ancla = id('construido'); if (ancla) ancla.style.setProperty('top', (4 * paso) + 'px', 'important');
-    }
-    var d = a >= 4 && y >= a * paso - H * .15 ? a - 4 : -1;
+  var altoM = 0, topeM = 0, esperaM = 0, moviendoM = false;
+  function medirPila() {
+    altoM = escenasM[0].offsetHeight;
+    topeM = pila.getBoundingClientRect().top + window.scrollY;
+    var ancla = id('construido'); if (ancla) ancla.style.setProperty('top', (4 * altoM) + 'px', 'important');
+  }
+  function asentarPila() {
+    moviendoM = false;
+    var y = window.scrollY - topeM, a = Math.round(y / altoM);
+    if (a < 0 || a >= NP || Math.abs(y - a * altoM) > altoM * .4) a = -1;
+    actM = a;
+    cines.forEach(function (c, i) { c.quiere = i === a; if (i === a) reproducir(c); });
+    var d = a >= 4 ? a - 4 : -1;
     if (d !== demoM) { if (demoM >= 0) DEMOS[demoM].salir(); demoM = d; if (d >= 0) DEMOS[d].entrar(); }
+  }
+  function seguirPila() {
+    if (!altoM) medirPila();
+    if (!moviendoM) { moviendoM = true; if (actM >= 0 && cines[actM].puesto) cines[actM].el.pause(); }
+    clearTimeout(esperaM); esperaM = setTimeout(asentarPila, 130);
   }
   /* (anterior, ya sin uso en celular) cada escena sube desde abajo siguiendo al dedo y tapa a la anterior; el texto y la ventana viajan con ella.
      Todo depende solo de la posición de la página, sin retardo ni animaciones por tiempo */
@@ -1136,7 +1142,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, function () { desliza = false; }, { passive: true }); });
 
   window.addEventListener('scroll', alDesplazar, { passive: true });
-  window.addEventListener('resize', function () { medirPlano(); if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; xAct = -1; } alDesplazar(); });
+  window.addEventListener('resize', function () { medirPlano(); if (apilado) medirPila(); if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; xAct = -1; } alDesplazar(); });
   medirPlano(); if (movil) apilar(); alDesplazar(); tic();
   requestAnimationFrame(cuadro); setInterval(function () { if (performance.now() - ultimoCuadro > 300) tic(); }, 120);
   if (document.readyState === 'complete') cargarCine(); else window.addEventListener('load', cargarCine);
