@@ -343,15 +343,14 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   .pie-acto,.pie-acto.on{filter:none;transition:none}
   .recorrido.apilado{height:auto}
   .recorrido.apilado .escenario{display:none}
-  .pila{position:relative}
-  .escena-m{position:sticky;top:0;height:100vh;margin-bottom:30vh;background:#050b18;--pie:0px}
-  /* la escena que sube trae delante una franja que oscurece la anterior: el paso es un fundido, no un corte */
-  .escena-m+.escena-m::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:30vh;pointer-events:none;background:linear-gradient(180deg,rgba(5,11,24,0),rgba(5,11,24,.55) 45%,#050b18)}
+  .pila{position:relative;--paso:85vh;height:calc(var(--paso)*7.6 + 100vh)}
+  .tarima{position:sticky;top:0;height:100vh;overflow:hidden;background:#050b18;--pie:0px}
   .velo-m{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%)}
-  .escena-m.con-demo .velo-m{background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%),rgba(3,7,16,.4)}
-  .dentro{position:absolute;inset:0;overflow:hidden;background:#050b18}
-  .escena-m .plano{opacity:1;transform:none}
-  .mira{position:absolute;left:0;top:0;width:1px;height:100vh;height:100dvh;pointer-events:none;visibility:hidden}
+  .dentro.con-demo .velo-m{background:linear-gradient(180deg,#050b18 0,rgba(5,11,24,.78) 9%,rgba(5,11,24,.3) 19%,rgba(5,11,24,0) 30%),linear-gradient(0deg,rgba(5,11,24,.97) 0,rgba(5,11,24,.88) 27%,rgba(5,11,24,0) 55%),rgba(3,7,16,.4)}
+  .dentro{position:absolute;inset:0;overflow:hidden;background:#050b18;opacity:0;visibility:hidden}
+  .dentro.act{opacity:1;visibility:visible}
+  .dentro .plano{opacity:1;transform:none}
+  .mira{position:absolute;left:0;width:1px;height:var(--paso);pointer-events:none;visibility:hidden}
   .pies-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 44px);width:calc(100% - 2*var(--margen))}
   .nota-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 14px);font-size:10.5px;color:rgba(190,212,240,.55)}
   .recorrido{height:640vh}
@@ -435,24 +434,28 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
 }
 /* en el celular la barra del navegador aparece y desaparece: el fondo ocupa el alto grande y el texto se ancla al alto chico */
 @supports (height:100svh){
-  @media (max-width:760px){ .escenario,.escena-m{height:100lvh;--pie:calc(100lvh - 100svh)} }
+  @media (max-width:760px){ .escenario,.tarima{height:100lvh;--pie:calc(100lvh - 100svh)} .pila{height:calc(var(--paso)*7.6 + 100lvh)} }
 }
-/* Celular con animaciones ligadas al desplazamiento (las ejecuta el navegador, sin código por cuadro):
-   la escena nueva no sube con un borde, se funde sobre la anterior con un leve acercamiento, como en escritorio.
-   El texto y la ventana de la escena anterior se apagan primero y los de la nueva aparecen al final */
-@supports (animation-timeline:view()) and (timeline-scope:--a) and (height:100dvh){
-  @media (max-width:760px) and (prefers-reduced-motion:no-preference){
+/* Celular con animaciones ligadas al desplazamiento (las ejecuta el navegador, sin código por cuadro).
+   Cada escena tiene una marca en la página; al pasar la marca por arriba de la pantalla la escena siguiente se funde
+   encima con un leve acercamiento. Las escenas no se desplazan: solo cambian de opacidad y de escala */
+@supports (animation-timeline:view()) and (timeline-scope:--a){
+  @media (max-width:760px){
     .pila{timeline-scope:--e0,--e1,--e2,--e3,--e4,--e5,--e6,--e7}
-    .escena-m{background:none}
-    .escena-m+.escena-m::before{display:none}
-    .escena-m:not(.primera) .dentro{animation:m-entra linear both;animation-range:entry 0% entry 100%;will-change:transform,opacity}
-    .escena-m:not(.ultima) .pies-m,.escena-m:not(.ultima) .plano,.escena-m:not(.ultima) .nota-m{animation:m-sale linear both;animation-range:entry 0% entry 42%}
-    .escena-m:not(.primera) .pie-acto,.escena-m:not(.primera) .ventana{animation:m-llega linear both;animation-range:entry 52% entry 100%}
+    .dentro{opacity:1;visibility:visible}
+    .dentro:not(.primera){animation:m-entra linear both;animation-range:exit 50% exit 100%}
+    .dentro .capa{animation:m-camara linear both;animation-range:exit 0% exit 100%}
+    .dentro:not(.ultima) .pies-m,.dentro:not(.ultima) .plano,.dentro:not(.ultima) .nota-m{animation:m-sale linear both;animation-range:exit 0% exit 68%}
+    .dentro:not(.primera) .pie-acto,.dentro:not(.primera) .ventana{animation:m-llega linear both;animation-range:exit 74% exit 100%}
   }
 }
-@keyframes m-entra{from{transform:translateY(-100dvh) scale(1.14);opacity:0;visibility:hidden}to{transform:translateY(0) scale(1);opacity:1;visibility:visible}}
-@keyframes m-sale{to{opacity:0;transform:translateY(-30px)}}
-@keyframes m-llega{from{opacity:0;transform:translateY(36px)}}
+@supports not ((animation-timeline:view()) and (timeline-scope:--a)){
+  @media (max-width:760px){ .dentro{transition:opacity .45s,visibility 0s .45s} .dentro.act{transition:opacity .45s} }
+}
+@keyframes m-entra{from{opacity:0;visibility:hidden;transform:scale(1.12)}to{opacity:1;visibility:visible;transform:scale(1)}}
+@keyframes m-camara{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes m-sale{0%{opacity:1;transform:translateY(0)}55%{opacity:1}100%{opacity:0;transform:translateY(-44px)}}
+@keyframes m-llega{from{opacity:0;transform:translateY(30px)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}
@@ -986,40 +989,48 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     apilado = true;
     rec.classList.add('apilado');
     pila = document.createElement('div'); pila.className = 'pila';
+    var tarima = document.createElement('div'); tarima.className = 'tarima';
     var linea = function (el, nombre) { el.style.setProperty('animation-timeline', nombre); };
     escenasM = capas.map(function (capa, i) {
-      var s = document.createElement('section'); s.className = 'escena-m' + (i >= 4 ? ' con-demo' : '') + (i === 0 ? ' primera' : '') + (i === NP - 1 ? ' ultima' : '');
-      var mira = document.createElement('i'); mira.className = 'mira'; mira.style.setProperty('view-timeline-name', '--e' + i); s.appendChild(mira);
-      var d = document.createElement('div'); d.className = 'dentro'; s.appendChild(d);
-      var yo = '--e' + i, sig = '--e' + (i + 1);
-      if (i > 0) linea(d, yo);
-      capa.style.visibility = 'visible'; capa.style.opacity = 1; capa.style.transform = 'none';
-      d.appendChild(capa);
+      var yo = '--e' + i, ant = '--e' + (i - 1), ultima = i === NP - 1;
+      var mira = document.createElement('i'); mira.className = 'mira';
+      mira.style.top = 'calc(var(--paso) * ' + i + ')'; mira.style.setProperty('view-timeline-name', yo); pila.appendChild(mira);
+      var d = document.createElement('div'); d.className = 'dentro' + (i >= 4 ? ' con-demo' : '') + (i === 0 ? ' primera act' : '') + (ultima ? ' ultima' : '');
+      if (i > 0) linea(d, ant);
+      capa.style.visibility = 'visible'; capa.style.opacity = 1; capa.style.transform = '';
+      linea(capa, yo); d.appendChild(capa);
       var v = document.createElement('div'); v.className = 'velo-m'; d.appendChild(v);
       if (i >= 4) {
         var p = planos[i - 4]; p.style.opacity = ''; p.style.visibility = 'visible'; p.style.transform = ''; p.classList.add('viva'); d.appendChild(p);
-        if (i < NP - 1) linea(p, sig);
-        linea(p.querySelector('.ventana'), yo);
+        if (!ultima) linea(p, yo);
+        linea(p.querySelector('.ventana'), ant);
       }
       var pm = document.createElement('div'); pm.className = 'pies-m'; pies[i].classList.add('on'); pm.appendChild(pies[i]); d.appendChild(pm);
-      if (i < NP - 1) linea(pm, sig);
-      if (i > 0) linea(pies[i], yo);
-      if (i >= 4) { var n = document.createElement('p'); n.className = 'nota-m'; n.textContent = nota.textContent; d.appendChild(n); if (i < NP - 1) linea(n, sig); }
-      pila.appendChild(s);
-      return s;
+      if (!ultima) linea(pm, yo);
+      if (i > 0) linea(pies[i], ant);
+      if (i >= 4) { var n = document.createElement('p'); n.className = 'nota-m'; n.textContent = nota.textContent; d.appendChild(n); if (!ultima) linea(n, yo); }
+      tarima.appendChild(d);
+      return d;
     });
+    pila.appendChild(tarima);
     rec.insertBefore(pila, esc);
   }
+  var pasoM = 0, altoM = 0, topeM = 0;
+  function medirPila() {
+    pasoM = pila.querySelector('.mira').offsetHeight; altoM = pila.querySelector('.tarima').offsetHeight;
+    topeM = pila.getBoundingClientRect().top + window.scrollY;
+    var ancla = id('construido'); if (ancla) ancla.style.setProperty('top', (4 * pasoM) + 'px', 'important');
+  }
   function seguirPila() {
-    var H = escenasM[0].offsetHeight, paso = H + parseFloat(getComputedStyle(escenasM[0]).marginBottom);
-    var y = -pila.getBoundingClientRect().top, a = Math.floor((y + H * .5) / paso);
-    if (y < -H || y > pila.offsetHeight) a = -1; else a = Math.max(0, Math.min(NP - 1, a));
+    if (!pasoM) medirPila();
+    var y = window.scrollY - topeM, x = y / pasoM, a = Math.floor(x + .25);
+    if (y < -altoM || x > NP + .7) a = -1; else a = Math.max(0, Math.min(NP - 1, a));
     if (a !== actM) {
       actM = a;
       cines.forEach(function (c, i) { c.quiere = i === a; if (i === a) reproducir(c); else if (c.puesto) c.el.pause(); });
-      var ancla = id('construido'); if (ancla) ancla.style.setProperty('top', (4 * paso) + 'px', 'important');
+      if (a >= 0) escenasM.forEach(function (d, i) { d.classList.toggle('act', i === a); });
     }
-    var d = a >= 4 && y >= a * paso - H * .15 ? a - 4 : -1;
+    var d = a >= 4 && x > a - .1 && x < a + .62 ? a - 4 : -1;
     if (d !== demoM) { if (demoM >= 0) DEMOS[demoM].salir(); demoM = d; if (d >= 0) DEMOS[d].entrar(); }
   }
   /* (anterior, ya sin uso en celular) cada escena sube desde abajo siguiendo al dedo y tapa a la anterior; el texto y la ventana viajan con ella.
@@ -1166,7 +1177,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (n) { window.addEventListener(n, function () { desliza = false; }, { passive: true }); });
 
   window.addEventListener('scroll', alDesplazar, { passive: true });
-  window.addEventListener('resize', function () { medirPlano(); if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; xAct = -1; } alDesplazar(); });
+  window.addEventListener('resize', function () { medirPlano(); if (apilado) medirPila(); if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; xAct = -1; } alDesplazar(); });
   medirPlano(); if (movil) apilar(); alDesplazar(); tic();
   requestAnimationFrame(cuadro); setInterval(function () { if (performance.now() - ultimoCuadro > 300) tic(); }, 120);
   if (document.readyState === 'complete') cargarCine(); else window.addEventListener('load', cargarCine);
