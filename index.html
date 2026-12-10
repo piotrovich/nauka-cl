@@ -877,7 +877,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
       if (!par) return;
       var c = par[0], k = par[1], im;
       if (previo) {
-        fetch('cuadros/cel/' + c.el.getAttribute('data-sec') + '/' + ('00' + (k + 1)).slice(-3) + '.webp')
+        fetch('cuadros/v2/' + c.el.getAttribute('data-sec') + '/' + ('00' + (k + 1)).slice(-3) + '.webp')
           .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
           .then(function (b) { c.im[k] = { blob: b }; if (!c.listo) { c.listo = true; xAct = -1; } otro(); })
           .catch(otro);
@@ -887,7 +887,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
       im.onload = function () { im.ok = true; if (!c.listo) { c.listo = true; xAct = -1; } otro(); };
       im.onerror = otro;
       var s = c.el.getAttribute('data-sec');
-      im.src = cel ? 'cuadros/cel/' + s + '/' + ('00' + (k + 1)).slice(-3) + '.webp'
+      im.src = cel ? 'cuadros/v2/' + s + '/' + ('00' + (k + 1)).slice(-3) + '.webp'
         : 'cuadros/sec/' + s + '/' + ('00' + (k + 1)).slice(-3) + '.webp';
       c.im[k] = im;
     };
