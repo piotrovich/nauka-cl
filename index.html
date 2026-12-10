@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if (Math.min(window.innerWidth, screen.width) <= 760 || window.matchMedia('(max-width: 760px)').matches) location.replace('celular.html');</script>
+<script>if (window.matchMedia('(max-width: 760px)').matches) location.replace('celular.html');</script>
 <title>Nauka · Software a medida para el Estado y las empresas</title>
 <meta name="description" content="Nauka diseña, construye y opera software a medida para organismos del Estado y empresas en Chile. Proveedor hábil en Mercado Público.">
 <link rel="icon" href="/favicon-32.png" type="image/png">
@@ -46,7 +46,7 @@ p{text-wrap:pretty}
 .borde:hover svg{transform:translateX(4px)}
 
 /* Navegación */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding-inline:var(--margen);transition:background .4s,height .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding-inline:var(--margen);background:rgba(5,11,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
 .nav.baja{height:64px;background:rgba(5,11,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linea)}
 .nav .marca{display:flex;align-items:center;gap:10px;justify-self:start}
 .nav .marca svg:first-child{width:26px;height:26px;flex:none}
@@ -64,8 +64,8 @@ p{text-wrap:pretty}
 .escenario{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;isolation:isolate}
 .fotos{position:absolute;inset:0;z-index:-2;background:#02050c;filter:brightness(1.24) saturate(1.08)}
 .capa{position:absolute;inset:0;background-image:var(--pc);background-size:cover;background-position:center;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden}
-.cine{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
-.cine.lista{opacity:1}
+.cine{position:absolute;inset:0;margin:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.cine.lista{opacity:1;margin:0}
 .sombra{position:absolute;inset:0;z-index:-2;background:rgba(3,7,16,.5);opacity:0;pointer-events:none}
 .planos{position:absolute;inset:0;perspective:2200px;z-index:-1}
 .plano{position:absolute;right:var(--margen);top:50%;width:780px;height:560px;margin-top:-292px;transform-origin:100% 50%;opacity:0;will-change:transform,opacity;pointer-events:none}
@@ -511,15 +511,15 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
 
   <div class="escenario" id="escenario">
     <div class="fotos" aria-hidden="true">
-      <div class="capa" style="--pc:url(cuadros/1-orbita.jpg);--cel:url(cuadros/1-orbita.jpg)"><canvas class="cine" data-sec="1" data-n="193" width="1280" height="720"></canvas></div>
-      <div class="capa" style="--pc:url(cuadros/2-descenso.jpg);--cel:url(cuadros/2-descenso.jpg)"><canvas class="cine" data-sec="2" data-n="193" width="1280" height="720"></canvas></div>
-      <div class="capa" style="--pc:url(cuadros/3-fachada-lf.jpg);--cel:url(cuadros/3-fachada-lf.jpg)"><canvas class="cine" data-sec="3" data-n="193" width="1280" height="720"></canvas></div>
-      <div class="capa" style="--pc:url(cuadros/4-interior.jpg);--cel:url(cuadros/4-interior.jpg)"></div>
-      <div class="capa" style="--pc:url(cuadros/4-interior.jpg);--cel:url(cuadros/4-interior.jpg)"><canvas class="cine" data-sec="4" data-n="241" width="1280" height="720"></canvas></div>
-      <div class="capa" style="--pc:url(cuadros/5-providencia.jpg);--cel:url(cuadros/5-providencia.jpg)"></div>
-      <div class="capa" style="--pc:url(cuadros/5-providencia.jpg);--cel:url(cuadros/5-providencia.jpg)"><canvas class="cine" data-sec="5" data-n="241" width="1280" height="720"></canvas></div>
-      <div class="capa" style="--pc:url(cuadros/6-centro.jpg);--cel:url(cuadros/6-centro.jpg)"></div>
-      <div class="capa" style="--pc:url(cuadros/6-centro.jpg);--cel:url(cuadros/6-centro.jpg)"><canvas class="cine" data-sec="6" data-n="241" width="1280" height="720"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/p-1.jpg);--cel:url(cuadros/p-1.jpg)"><canvas class="cine" data-sec="1" data-n="193" width="1600" height="900"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/p-2.jpg);--cel:url(cuadros/p-2.jpg)"><canvas class="cine" data-sec="2" data-n="193" width="1600" height="900"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/p-3.jpg);--cel:url(cuadros/p-3.jpg)"><canvas class="cine" data-sec="3" data-n="193" width="1600" height="900"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/p-4.jpg);--cel:url(cuadros/p-4.jpg)"></div>
+      <div class="capa" style="--pc:url(cuadros/p-4.jpg);--cel:url(cuadros/p-4.jpg)"><canvas class="cine" data-sec="4" data-n="241" width="1600" height="900"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/p-5.jpg);--cel:url(cuadros/p-5.jpg)"></div>
+      <div class="capa" style="--pc:url(cuadros/p-5.jpg);--cel:url(cuadros/p-5.jpg)"><canvas class="cine" data-sec="5" data-n="241" width="1600" height="900"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/p-6.jpg);--cel:url(cuadros/p-6.jpg)"></div>
+      <div class="capa" style="--pc:url(cuadros/p-6.jpg);--cel:url(cuadros/p-6.jpg)"><canvas class="cine" data-sec="6" data-n="241" width="1600" height="900"></canvas></div>
     </div>
     <div class="sombra" id="sombra" aria-hidden="true"></div>
 
@@ -819,7 +819,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     }
     if (j < 0) return;
     if (j === c.visto) return;
-    c.ctx.drawImage(c.im[j], 0, 0, 1280, 720);
+    c.ctx.drawImage(c.im[j], 0, 0, 1600, 900);
     c.visto = j;
     c.el.classList.add('lista');
   }
