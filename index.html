@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if (window.matchMedia('(max-width: 760px)').matches) location.replace('celular.html');</script>
 <title>Nauka · Software a medida para el Estado y las empresas</title>
 <meta name="description" content="Nauka diseña, construye y opera software a medida para organismos del Estado y empresas en Chile. Proveedor hábil en Mercado Público.">
 <link rel="icon" href="/favicon-32.png" type="image/png">
@@ -371,8 +370,14 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   .mira{position:absolute;left:0;width:1px;height:var(--paso);pointer-events:none;visibility:hidden}
   .pies-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 44px);width:calc(100% - 2*var(--margen))}
   .nota-m{position:absolute;left:var(--margen);bottom:calc(var(--pie) + 14px);font-size:10.5px;color:rgba(190,212,240,.55)}
-  .recorrido{height:640vh}
-  #construido{top:270vh!important}
+  .recorrido{height:1150vh}
+  #construido{top:286vh!important}
+  .nav{background:rgba(5,11,24,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .fotos,.capa:first-child,.capa:last-child{filter:none}
+  .dm-tablero{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  .dm-tablero .ficha-c{display:none}
+  .comuna{grid-template-columns:92px 1fr 64px;gap:8px;font-size:12.5px}
+  .pie-acto.final h2{font-size:clamp(34px,9.6vw,44px)}
   .capa{inset:0}
   .rv{filter:none;transition:opacity .7s var(--suave),transform .7s var(--suave)}
   .ventana{box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)}
@@ -799,7 +804,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   var id = function (s) { return document.getElementById(s); };
   var pesos = function (n) { return '$' + n.toLocaleString('es-CL'); };
   function medirPlano() {
-    movil = false; /* esta propuesta es solo de escritorio */
+    movil = window.innerWidth <= 760;
     escala = movil ? 1 : Math.min(window.innerWidth * .52 / 780, window.innerHeight * .72 / 560);
   }
 
@@ -809,7 +814,14 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   var cines = capas.map(function (cp) { return { el: cp.querySelector('.cine'), listo: false, t: 0, dur: 0 }; });
   /* Cada vuelo es una secuencia de cuadros ya decodificables uno a uno: dibujar un cuadro en el lienzo es inmediato,
      a diferencia de pedirle a un video que salte a un instante */
-  cines.forEach(function (c) { if (c.el) { c.n = +c.el.getAttribute('data-n'); c.im = []; c.visto = -1; c.dur = 1; c.ctx = c.el.getContext('2d'); } });
+  /* en celular: cuadros verticales, más chicos y uno de cada dos, para que pese la cuarta parte */
+  var cel = window.matchMedia('(max-width: 760px)').matches;
+  cines.forEach(function (c) {
+    if (!c.el) return;
+    c.n = +c.el.getAttribute('data-n'); c.im = []; c.visto = -1; c.dur = 1;
+    if (cel) { c.n = Math.ceil(c.n / 2); c.el.width = 800; c.el.height = 900; }
+    c.ctx = c.el.getContext('2d');
+  });
   function pasoCine(c) {
     if (!c.el || !c.listo) return;
     var k = Math.round(lim(c.t) * (c.n - 1)), j = -1;
@@ -819,7 +831,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     }
     if (j < 0) return;
     if (j === c.visto) return;
-    c.ctx.drawImage(c.im[j], 0, 0, 1600, 900);
+    c.ctx.drawImage(c.im[j], 0, 0, c.el.width, c.el.height);
     c.visto = j;
     c.el.classList.add('lista');
   }
@@ -837,10 +849,13 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
       var c = par[0], k = par[1], im = new Image();
       im.onload = function () { im.ok = true; if (!c.listo) { c.listo = true; xAct = -1; } otro(); };
       im.onerror = otro;
-      im.src = 'cuadros/sec/' + c.el.getAttribute('data-sec') + '/' + ('00' + (k + 1)).slice(-3) + '.webp';
+      var s = c.el.getAttribute('data-sec');
+      im.src = cel ? 'cuadros/cel/' + s + '/' + ('00' + (k + 1)).slice(-3) + '.webp'
+        : 'cuadros/sec/' + s + '/' + ('00' + (k + 1)).slice(-3) + '.webp';
       c.im[k] = im;
     };
-    for (var h = 0; h < 8; h++) otro();
+    if ((navigator.connection || {}).saveData) return; /* con ahorro de datos quedan solo las imágenes fijas */
+    for (var h = 0; h < (cel ? 4 : 8); h++) otro();
   }
   /* Celular: mover un video cuadro a cuadro con el dedo se ve entrecortado, así que cada escena se reproduce
      sola al entrar y el desplazamiento solo gobierna el paso de una escena a otra. Solo quedan cargadas la
@@ -1183,7 +1198,8 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
       el.classList.toggle('viva', op > .6);
       if (op > .6) viva = n;
       var s = escala * (.92 + .08 * entra + .04 * sale);
-      el.style.transform = 'translateY(' + ((1 - entra) * 60 - sale * 40).toFixed(1) + 'px) rotateY(' + (-7 * (1 - entra)).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
+      el.style.transform = movil ? 'translateY(' + ((1 - entra) * 26 - sale * 26).toFixed(1) + 'px)'
+        : 'translateY(' + ((1 - entra) * 60 - sale * 40).toFixed(1) + 'px) rotateY(' + (-7 * (1 - entra)).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
     });
     sombra.style.opacity = (.3 * vela).toFixed(3);
     if (viva !== demoViva) { if (demoViva >= 0) DEMOS[demoViva].salir(); demoViva = viva; if (viva >= 0) DEMOS[viva].entrar(); }
