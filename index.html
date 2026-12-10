@@ -814,16 +814,45 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   var cines = capas.map(function (cp) { return { el: cp.querySelector('.cine'), listo: false, t: 0, dur: 0 }; });
   /* Cada vuelo es una secuencia de cuadros ya decodificables uno a uno: dibujar un cuadro en el lienzo es inmediato,
      a diferencia de pedirle a un video que salte a un instante */
-  /* en celular: cuadros verticales, más chicos y uno de cada dos, para que pese la cuarta parte */
+  /* en celular: cuadros recortados en vertical, que pesan cerca de un tercio */
   var cel = window.matchMedia('(max-width: 760px)').matches;
   cines.forEach(function (c) {
     if (!c.el) return;
     c.n = +c.el.getAttribute('data-n'); c.im = []; c.visto = -1; c.dur = 1;
-    if (cel) { c.n = Math.ceil(c.n / 2); c.el.width = 800; c.el.height = 900; }
+    if (cel) { c.el.width = 560; c.el.height = 944; }
     c.ctx = c.el.getContext('2d');
   });
+  /* Celular: decodificar una imagen en el momento de dibujarla traba el desplazamiento. Por eso los cuadros se bajan
+     como datos y los vecinos al cuadro actual se decodifican por adelantado, fuera del hilo principal; solo se
+     mantienen decodificados unos pocos alrededor, para no llenar la memoria del teléfono */
+  var previo = cel && !!window.createImageBitmap, pend = 0;
+  function pedir(e) {
+    if (!e || !e.blob || e.bmp || e.pide || pend >= 6) return;
+    e.pide = true; pend++;
+    createImageBitmap(e.blob).then(function (b) { e.bmp = b; e.pide = false; pend--; }, function () { e.pide = false; pend--; });
+  }
+  function soltar(c) {
+    if (!c.vivos) return;
+    c.vivos = false;
+    for (var i = 0; i < c.n; i++) { var e = c.im[i]; if (e && e.bmp) { e.bmp.close(); e.bmp = null; } }
+  }
+  function pasoCel(c) {
+    var k = Math.round(lim(c.t) * (c.n - 1)), j = -1, d, i, e;
+    c.vivos = true;
+    for (d = 0; d <= 14; d++) { pedir(c.im[k + d]); pedir(c.im[k - d]); }
+    for (i = 0; i < c.n; i++) { e = c.im[i]; if (e && e.bmp && Math.abs(i - k) > 22) { e.bmp.close(); e.bmp = null; } }
+    for (d = 0; d <= 12 && j < 0; d++) {
+      if (c.im[k - d] && c.im[k - d].bmp) j = k - d;
+      else if (c.im[k + d] && c.im[k + d].bmp) j = k + d;
+    }
+    if (j < 0 || j === c.visto) return;
+    c.ctx.drawImage(c.im[j].bmp, 0, 0, c.el.width, c.el.height);
+    c.visto = j;
+    c.el.classList.add('lista');
+  }
   function pasoCine(c) {
     if (!c.el || !c.listo) return;
+    if (previo) { pasoCel(c); return; }
     var k = Math.round(lim(c.t) * (c.n - 1)), j = -1;
     for (var d = 0; d < c.n && j < 0; d++) {
       if (c.im[k - d] && c.im[k - d].ok) j = k - d;
@@ -846,7 +875,15 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     var otro = function () {
       var par = cola[sig++];
       if (!par) return;
-      var c = par[0], k = par[1], im = new Image();
+      var c = par[0], k = par[1], im;
+      if (previo) {
+        fetch('cuadros/cel/' + c.el.getAttribute('data-sec') + '/' + ('00' + (k + 1)).slice(-3) + '.webp')
+          .then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+          .then(function (b) { c.im[k] = { blob: b }; if (!c.listo) { c.listo = true; xAct = -1; } otro(); })
+          .catch(otro);
+        return;
+      }
+      im = new Image();
       im.onload = function () { im.ok = true; if (!c.listo) { c.listo = true; xAct = -1; } otro(); };
       im.onerror = otro;
       var s = c.el.getAttribute('data-sec');
@@ -1236,7 +1273,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     else if (Math.abs(d) > .0006) { xAct += d * (1 - Math.exp(-dt / 150)); pintar(xAct); }
     else if (d !== 0) { xAct = xObj; pintar(xAct); }
     if (repro) cines.forEach(pasoRepro);
-    else cines.forEach(function (c, i) { var rel = xAct - TRAMO[i][0]; if (rel > -FUNDE - .05 && rel < TRAMO[i][1] + .05) pasoCine(c); });
+    else cines.forEach(function (c, i) { var rel = xAct - TRAMO[i][0]; if (rel > -FUNDE - .05 && rel < TRAMO[i][1] + .05) pasoCine(c); else if (c.vivos) soltar(c); });
   }
   function cuadro() { ultimoCuadro = performance.now(); tic(); requestAnimationFrame(cuadro); }
 
