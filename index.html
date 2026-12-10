@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (Math.min(window.innerWidth, screen.width) <= 760 || window.matchMedia('(max-width: 760px)').matches) location.replace('celular.html');</script>
 <title>Nauka · Software a medida para el Estado y las empresas</title>
 <meta name="description" content="Nauka diseña, construye y opera software a medida para organismos del Estado y empresas en Chile. Proveedor hábil en Mercado Público.">
 <link rel="icon" href="/favicon-32.png" type="image/png">
@@ -58,23 +59,22 @@ p{text-wrap:pretty}
 .nav .borde{justify-self:end;height:40px;padding:0 18px}
 
 /* Recorrido: escenario fijo que avanza con el desplazamiento */
-.recorrido{position:relative;height:860vh}
+.recorrido{position:relative;height:1400vh}
 .ancla{position:absolute;left:0;width:1px;height:1px}
 .escenario{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;isolation:isolate}
-.fotos{position:absolute;inset:0;z-index:-2;background:#02050c}
-.capa{position:absolute;inset:-2%;background-image:var(--pc);background-size:cover;background-position:center;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden}
+.fotos{position:absolute;inset:0;z-index:-2;background:#02050c;filter:brightness(1.24) saturate(1.08)}
+.capa{position:absolute;inset:0;background-image:var(--pc);background-size:cover;background-position:center;visibility:hidden;will-change:transform,opacity;backface-visibility:hidden}
 .cine{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .cine.lista{opacity:1}
-.sombra{position:absolute;inset:0;z-index:-2;background:rgba(3,7,16,.72);opacity:0;pointer-events:none}
+.sombra{position:absolute;inset:0;z-index:-2;background:rgba(3,7,16,.5);opacity:0;pointer-events:none}
 .planos{position:absolute;inset:0;perspective:2200px;z-index:-1}
 .plano{position:absolute;right:var(--margen);top:50%;width:780px;height:560px;margin-top:-292px;transform-origin:100% 50%;opacity:0;will-change:transform,opacity;pointer-events:none}
 .plano::before{content:"";position:absolute;inset:-6% -6% -12%;background:radial-gradient(closest-side,rgba(47,111,237,.6),transparent);filter:blur(80px);z-index:-1}
 .ventana{position:relative;height:100%;border:1px solid rgba(133,183,235,.24);border-radius:14px;background:linear-gradient(180deg,#0c1a36,#081226);box-shadow:0 60px 140px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
 .velo{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(180deg,rgba(3,7,16,.7),rgba(3,7,16,0) 20%),
-  radial-gradient(80% 80% at 0% 100%,rgba(3,7,16,.92) 0,rgba(3,7,16,.7) 36%,rgba(3,7,16,0) 70%),
-  linear-gradient(0deg,rgba(3,7,16,.82),rgba(3,7,16,0) 32%),
-  radial-gradient(120% 120% at 50% 50%,rgba(3,7,16,0) 55%,rgba(3,7,16,.55) 100%)}
+  linear-gradient(180deg,rgba(3,7,16,.45),rgba(3,7,16,0) 16%),
+  radial-gradient(75% 80% at 0% 100%,rgba(3,7,16,.88) 0,rgba(3,7,16,.62) 38%,rgba(3,7,16,0) 72%),
+  linear-gradient(0deg,rgba(3,7,16,.5),rgba(3,7,16,0) 24%)}
 .pies{position:absolute;left:var(--margen);bottom:clamp(40px,8.5vh,92px);width:min(560px,calc(100% - 2*var(--margen)))}
 .pie-acto{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(26px);filter:blur(10px);transition:opacity .7s var(--suave),transform .7s var(--suave),filter .7s var(--suave);pointer-events:none}
 .pie-acto.on{opacity:1;transform:none;filter:none;pointer-events:auto;transition-delay:.12s}
@@ -207,6 +207,24 @@ td.m{font-family:var(--mono);font-size:12px;color:var(--tenue)}
 .demo .preguntas button{padding:6px 11px;border:1px solid rgba(133,183,235,.32);border-radius:999px;font-size:12px;color:#cfe0f6;transition:border-color .2s,color .2s}
 .demo .preguntas button:hover{border-color:var(--senal);color:#fff}
 .dm-radar{grid-template-columns:1fr}
+.capa:first-child,.capa:last-child{filter:brightness(.8)}
+.dm-tablero{grid-template-columns:1fr 250px}
+.comunas{display:grid;gap:9px}
+.comuna{display:grid;grid-template-columns:118px 1fr 74px;gap:12px;align-items:center;font-size:13px}
+.demo .comuna{padding:5px 8px;border-radius:9px;transition:background .25s}
+.demo .comuna:hover,.demo .comuna.on{background:rgba(47,111,237,.2)}
+.comuna i{display:block;height:10px;border-radius:5px;background:rgba(133,183,235,.16);overflow:hidden}
+.comuna i s{display:block;height:100%;width:var(--v,0%);border-radius:5px;background:var(--senal);transition:width .9s var(--suave)}
+.comuna.sin i s{background:var(--zarya)}
+.comuna em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:#cfe0f6}
+.ficha-c{gap:12px}
+.ficha-c b{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.ficha-c dl{display:grid;gap:10px;margin:0}
+.ficha-c dt{font-size:11.5px;color:var(--tenue)}
+.ficha-c dd{margin:2px 0 0;font-size:17px;font-variant-numeric:tabular-nums}
+.ficha-c p{margin-top:auto;font-size:12.5px;line-height:1.45;color:#cfe0f6}
+.pie-acto.final h2{font-size:clamp(46px,5vw,84px)}
+.pie-acto.final h2 em{color:var(--zarya)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
 .demo .tabs button{padding:12px 16px;border-left:1px solid var(--linea);transition:background .25s}
 .demo .tabs button:first-child{border-left:0}
@@ -489,18 +507,19 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
 <main>
 <section class="recorrido" id="recorrido" aria-label="Recorrido por lo construido">
   <span class="ancla" id="inicio" style="top:0"></span>
-  <span class="ancla" id="construido" style="top:386vh"></span>
+  <span class="ancla" id="construido" style="top:355vh"></span>
 
   <div class="escenario" id="escenario">
     <div class="fotos" aria-hidden="true">
-      <div class="capa" style="--pc:url(video/web/1-orbita.jpg);--cel:url(video/web/m-1-orbita.jpg)"><video class="cine" data-src="video/web/1-orbita.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/2-ciudad.jpg);--cel:url(video/web/m-2-ciudad.jpg)"><video class="cine" data-src="video/web/2-ciudad.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/3-oficina.jpg);--cel:url(video/web/m-3-oficina.jpg)"><video class="cine" data-src="video/web/3-oficina.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/4-bodega.jpg);--cel:url(video/web/m-4-bodega.jpg)"><video class="cine" data-src="video/web/4-bodega.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/5-huella.jpg);--cel:url(video/web/m-5-huella.jpg)"><video class="cine" data-src="video/web/5-huella.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/6-venta.jpg);--cel:url(video/web/m-6-venta.jpg)"><video class="cine" data-src="video/web/6-venta.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/7-tienda.jpg);--cel:url(video/web/m-7-tienda.jpg)"><video class="cine" data-src="video/web/7-tienda.mp4" muted playsinline preload="none"></video></div>
-      <div class="capa" style="--pc:url(video/web/8-radar.jpg);--cel:url(video/web/m-8-radar.jpg)"><video class="cine" data-src="video/web/8-radar.mp4" muted playsinline preload="none"></video></div>
+      <div class="capa" style="--pc:url(cuadros/1-orbita.jpg);--cel:url(cuadros/1-orbita.jpg)"><canvas class="cine" data-sec="1" data-n="193" width="1280" height="720"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/2-descenso.jpg);--cel:url(cuadros/2-descenso.jpg)"><canvas class="cine" data-sec="2" data-n="193" width="1280" height="720"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/3-fachada-lf.jpg);--cel:url(cuadros/3-fachada-lf.jpg)"><canvas class="cine" data-sec="3" data-n="193" width="1280" height="720"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/4-interior.jpg);--cel:url(cuadros/4-interior.jpg)"></div>
+      <div class="capa" style="--pc:url(cuadros/4-interior.jpg);--cel:url(cuadros/4-interior.jpg)"><canvas class="cine" data-sec="4" data-n="241" width="1280" height="720"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/5-providencia.jpg);--cel:url(cuadros/5-providencia.jpg)"></div>
+      <div class="capa" style="--pc:url(cuadros/5-providencia.jpg);--cel:url(cuadros/5-providencia.jpg)"><canvas class="cine" data-sec="5" data-n="241" width="1280" height="720"></canvas></div>
+      <div class="capa" style="--pc:url(cuadros/6-centro.jpg);--cel:url(cuadros/6-centro.jpg)"></div>
+      <div class="capa" style="--pc:url(cuadros/6-centro.jpg);--cel:url(cuadros/6-centro.jpg)"><canvas class="cine" data-sec="6" data-n="241" width="1280" height="720"></canvas></div>
     </div>
     <div class="sombra" id="sombra" aria-hidden="true"></div>
 
@@ -565,6 +584,24 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
             </div>
           </div>
       </div></div>
+      <div class="plano"><div class="ventana"><div class="barra"><i></i><i></i><i></i><span>tablero / ventas por comuna</span><u>En línea</u></div>
+          <div class="demo dm-tablero">
+            <div class="cuerpo">
+              <div class="cab"><b>Ventas del mes por comuna</b><span class="chip">Tienda y locales</span></div>
+              <div class="comunas" id="comunas"></div>
+            </div>
+            <div class="cuerpo ficha-c">
+              <span class="chip si" id="c-chip">Con local</span>
+              <b id="c-nombre">Comuna</b>
+              <dl>
+                <div><dt>Ventas del mes</dt><dd id="c-ventas">$0</dd></div>
+                <div><dt>Pedidos con despacho</dt><dd id="c-pedidos">0</dd></div>
+                <div><dt>Clientes que repiten</dt><dd id="c-repiten">0 %</dd></div>
+              </dl>
+              <p id="c-nota"></p>
+            </div>
+          </div>
+      </div></div>
     </div>
 
     <div class="velo" aria-hidden="true"></div>
@@ -578,18 +615,13 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
       </div>
       <div class="pie-acto">
         <span class="mono"><i></i>Desde Santiago de Chile</span>
-        <h2>La ciudad.</h2>
-        <p>Una empresa chilena de software a medida. Trabajamos para organismos del Estado y para empresas privadas.</p>
+        <h2>Una farmacia.</h2>
+        <p>Todo parte en un lugar concreto. Esta es una farmacia de barrio que abre a las nueve, y cada sistema que usa en el día lo construyó Nauka.</p>
       </div>
       <div class="pie-acto">
-        <span class="mono"><i></i>Sector público</span>
-        <h2>El Estado.</h2>
-        <p>Sistemas de gestión, portales y trámites digitales con Clave Única. Cotizamos Compras Ágiles y ofertamos en licitaciones de Mercado Público, con las bases leídas.</p>
-      </div>
-      <div class="pie-acto">
-        <span class="mono"><i></i>Sector privado</span>
-        <h2>La empresa.</h2>
-        <p>Lo que hoy vive en planillas y correos puede ser un sistema: procesos internos, integración con el SII y agentes que leen documentos o responden por WhatsApp.</p>
+        <span class="mono"><i></i>Lo construido</span>
+        <h2>Abre el local.</h2>
+        <p>Antes del primer cliente ya hay tres sistemas trabajando: el que registra la llegada, el que vende en el mesón y el que atiende la tienda en línea.</p>
       </div>
       <div class="pie-acto">
         <span class="mono"><i></i>Lo construido · Control de asistencia</span>
@@ -598,7 +630,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
       </div>
       <div class="pie-acto">
         <span class="mono"><i></i>Lo construido · Gestión de farmacias</span>
-        <h2>El mostrador.</h2>
+        <h2>El mesón.</h2>
         <p>YaFarma vende, emite boletas ante el SII con motor propio, controla cada lote y su vencimiento, y sigue vendiendo cuando se corta internet.</p>
       </div>
       <div class="pie-acto">
@@ -607,9 +639,30 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
         <p>Tiendas en Shopify con un agente que atiende el WhatsApp: responde stock, precio y despacho mientras tú miras tus pedidos. No indica dosis ni vende sin receta: avisa a una persona.</p>
       </div>
       <div class="pie-acto">
+        <span class="mono"><i></i>Providencia</span>
+        <h2>Una oficina.</h2>
+        <p>A unas cuadras, una empresa prepara su oferta para una licitación del Estado.</p>
+      </div>
+      <div class="pie-acto">
         <span class="mono"><i></i>Lo construido · Licitaciones</span>
         <h2>El radar.</h2>
         <p>Sincroniza Mercado Público, lee las bases completas, detecta los requisitos que impiden cumplir y lleva la cuenta de cada postulación: en curso, ganada o perdida.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Santiago Centro</span>
+        <h2>Una empresa.</h2>
+        <p>En el centro, otra empresa decide dónde abrir su próximo local.</p>
+      </div>
+      <div class="pie-acto">
+        <span class="mono"><i></i>Datos y tableros</span>
+        <h2>El tablero.</h2>
+        <p>Las ventas de la tienda y de los locales en una sola vista, por comuna y al día, para decidir con la información propia y no con una corazonada.</p>
+      </div>
+      <div class="pie-acto final">
+        <span class="mono"><i></i>Nauka</span>
+        <h2>Todo lo que necesitas, <em>en un solo lugar.</em></h2>
+        <p>Sistemas de gestión, agentes, integraciones, datos y tiendas en línea, hechos por las mismas personas que conversan contigo.</p>
+        <a class="borde" href="#contacto">Conversemos <svg width="16" height="16" aria-hidden="true"><use href="#flecha"/></svg></a>
       </div>
     </div>
 
@@ -736,44 +789,58 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   var rec = document.getElementById('recorrido'), planos = $('.plano'), pies = $('.pie-acto'), marcas = $('.costado i');
   var capas = $('.capa'), sombra = document.getElementById('sombra'), esc = document.querySelector('.escenario'), anchoAntes = window.innerWidth;
   var riel = document.querySelector('.avance .riel'), cuenta = document.getElementById('cuenta'), nota = document.getElementById('nota-v');
-  var enlaces = $('.nav ul a'), NP = 8, NF = 5, actoVisto = -1, escala = 1, movil = false;
+  var enlaces = $('.nav ul a'), NP = 11, NF = 5, actoVisto = -1, escala = 1, movil = false;
+  /* Una sola toma: cada capa ocupa un tramo [desde, largo] del recorrido. Las que tienen video son los vuelos de la cámara;
+     las que no, son las paradas donde se muestran los sistemas. */
+  var TRAMO = [[0, 1], [1, 1], [2, 1], [3, 3], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1]];
+  var PARADA = [3, 4, 5, 7, 9], ACTO = [0, 1, 1, 1, 1, 1, 2, 2, 3, 3, 4];
   var xObj = 0, xAct = -1, demoViva = -1, ultimoCuadro = 0;
   var suav = function (v) { v = lim(v); return v * v * (3 - 2 * v); };
   var id = function (s) { return document.getElementById(s); };
   var pesos = function (n) { return '$' + n.toLocaleString('es-CL'); };
   function medirPlano() {
-    movil = window.innerWidth <= 760;
+    movil = false; /* esta propuesta es solo de escritorio */
     escala = movil ? 1 : Math.min(window.innerWidth * .52 / 780, window.innerHeight * .72 / 560);
   }
 
   /* Videos: uno por escena. El cuadro que se ve depende solo de la posición de la página,
      así el video nunca se adelanta ni se atrasa respecto del desplazamiento */
-  var FUNDE = .24;
-  var cines = $('.cine').map(function (el) { return { el: el, listo: false, t: 0, dur: 0 }; });
+  var FUNDE = .07;
+  var cines = capas.map(function (cp) { return { el: cp.querySelector('.cine'), listo: false, t: 0, dur: 0 }; });
+  /* Cada vuelo es una secuencia de cuadros ya decodificables uno a uno: dibujar un cuadro en el lienzo es inmediato,
+     a diferencia de pedirle a un video que salte a un instante */
+  cines.forEach(function (c) { if (c.el) { c.n = +c.el.getAttribute('data-n'); c.im = []; c.visto = -1; c.dur = 1; c.ctx = c.el.getContext('2d'); } });
   function pasoCine(c) {
-    var v = c.el;
-    if (!c.listo || v.seeking) return;
-    var meta = Math.max(.02, Math.min(c.dur - .06, c.t));
-    if (Math.abs(v.currentTime - meta) > .03) v.currentTime = meta;
+    if (!c.el || !c.listo) return;
+    var k = Math.round(lim(c.t) * (c.n - 1)), j = -1;
+    for (var d = 0; d < c.n && j < 0; d++) {
+      if (c.im[k - d] && c.im[k - d].ok) j = k - d;
+      else if (c.im[k + d] && c.im[k + d].ok) j = k + d;
+    }
+    if (j < 0) return;
+    if (j === c.visto) return;
+    c.ctx.drawImage(c.im[j], 0, 0, 1280, 720);
+    c.visto = j;
+    c.el.classList.add('lista');
   }
   function cargarCine() {
-    var red = navigator.connection || {};
-    if (quieto || red.saveData) return;
-    if (window.innerWidth <= 760) { cargarRepro(); return; }
-    var uno = function (n) {
-      var c = cines[n];
-      if (!c) return;
-      var v = c.el;
-      fetch(v.getAttribute('data-src')).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-        var medido = function () { if (c.listo || !(v.duration > 0)) return; c.dur = v.duration; c.listo = true; xAct = -1; };
-        var visto = function () { medido(); if (c.listo && v.readyState >= 2) v.classList.add('lista'); };
-        v.addEventListener('loadedmetadata', medido);
-        ['loadeddata', 'canplay', 'seeked'].forEach(function (ev) { v.addEventListener(ev, visto); });
-        v.src = URL.createObjectURL(b); v.load();
-        uno(n + 1);
-      }).catch(function () { uno(n + 1); });
+    var cola = [];
+    /* primero uno de cada ocho cuadros de todos los vuelos, después los intermedios: así el recorrido entero se puede ver
+       de inmediato y se va afinando mientras termina de cargar */
+    [[8, 0], [8, 4], [4, 2], [2, 1]].forEach(function (p) {
+      cines.forEach(function (c) { if (c.el) for (var k = p[1]; k < c.n; k += p[0]) cola.push([c, k]); });
+    });
+    var sig = 0;
+    var otro = function () {
+      var par = cola[sig++];
+      if (!par) return;
+      var c = par[0], k = par[1], im = new Image();
+      im.onload = function () { im.ok = true; if (!c.listo) { c.listo = true; xAct = -1; } otro(); };
+      im.onerror = otro;
+      im.src = 'cuadros/sec/' + c.el.getAttribute('data-sec') + '/' + ('00' + (k + 1)).slice(-3) + '.webp';
+      c.im[k] = im;
     };
-    uno(0);
+    for (var h = 0; h < 8; h++) otro();
   }
   /* Celular: mover un video cuadro a cuadro con el dedo se ve entrecortado, así que cada escena se reproduce
      sola al entrar y el desplazamiento solo gobierna el paso de una escena a otra. Solo quedan cargadas la
@@ -980,7 +1047,28 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
   LIC = licInicial(); dRadar.pintar();
   tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dRadar.auto = false; dRadar.parar(); dRadar.ver(b.getAttribute('data-t')); });
   lic.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dRadar.auto = false; dRadar.parar(); dRadar.postular(+b.getAttribute('data-p')); });
-  var DEMOS = [dMarca, dFarma, dTienda, dRadar];
+  var lComunas = id('comunas');
+  var COMUNAS = [['La Florida', 18400000, 412, 46, 1, 'El local de origen: casi la mitad de sus clientes vuelve a comprar.'], ['Puente Alto', 9700000, 655, 38, 0, 'Sin local, y ya es la segunda comuna en ventas: todo llega por despacho.'], ['Macul', 6100000, 188, 41, 1, 'Local chico y estable. Sus clientes repiten tanto como los de La Florida.'], ['Ñuñoa', 4300000, 301, 29, 0, 'Solo despacho. Compran una vez y vuelven poco.'], ['San Joaquín', 2200000, 143, 33, 0, 'Solo despacho. Demanda baja pero constante.']];
+  var maxC = COMUNAS[0][1];
+  lComunas.innerHTML = COMUNAS.map(function (c, i) { return '<button type="button" class="comuna' + (c[4] ? '' : ' sin') + '" data-i="' + i + '"><span>' + c[0] + '</span><i><s></s></i><em>' + pesos(Math.round(c[1] / 100000) / 10).replace('$', '$ ') + ' M</em></button>'; }).join('');
+  var dTablero = demo({
+    i: 0,
+    ver: function (n) {
+      var c = COMUNAS[n]; this.i = n;
+      $('.comuna', lComunas).forEach(function (b, k) { b.classList.toggle('on', k === n); });
+      id('c-nombre').textContent = c[0]; id('c-ventas').textContent = pesos(c[1]); id('c-pedidos').textContent = c[2]; id('c-repiten').textContent = c[3] + ' %';
+      id('c-chip').textContent = c[4] ? 'Con local' : 'Solo despacho'; id('c-chip').className = 'chip ' + (c[4] ? 'si' : 'no'); id('c-nota').textContent = c[5];
+    },
+    ronda: function () { var d = this; d.luego(function () { d.ver((d.i + 1) % COMUNAS.length); if (d.auto) d.ronda(); }, 2600); },
+    entrar: function () {
+      var d = this; d.auto = true;
+      $('.comuna s', lComunas).forEach(function (s, k) { s.style.setProperty('--v', '0%'); d.luego(function () { s.style.setProperty('--v', (COMUNAS[k][1] / maxC * 100).toFixed(1) + '%'); }, 150 + k * 110); });
+      d.ver(0); d.ronda();
+    }
+  });
+  dTablero.ver(0);
+  lComunas.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dTablero.auto = false; dTablero.parar(); dTablero.ver(+b.getAttribute('data-i')); });
+  var DEMOS = [dMarca, dFarma, dTienda, dRadar, dTablero];
 
   /* Celular: las escenas se arman como páginas apiladas. El navegador las mueve por su cuenta, a la velocidad exacta del dedo
      y con su propia inercia; el guion solo decide qué video corre y qué demostración está activa */
@@ -1073,41 +1161,41 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     }
     riel.style.setProperty('--p', (x / NP).toFixed(3));
   }
-  /* Pinta el escenario para el avance x (0 a 8) */
+  /* Pinta el escenario para el avance x (0 a 11) */
   function pintar(x) {
-    if (movil) { pintarCel(x); return; }
     var k = Math.min(NP - 1, Math.floor(x)), q = lim(x - k);
-    /* escenas: la que entra se funde encima mientras la que sale se acerca, como si la cámara la atravesara */
+    /* los vuelos calzan cuadro con cuadro en las paradas, así que entre capas solo hay un fundido breve */
     capas.forEach(function (el, i) {
-      var rel = x - i, visible = rel > -FUNDE && rel < 1.001;
+      var desde = TRAMO[i][0], largo = TRAMO[i][1], rel = x - desde, visible = rel > -FUNDE && rel < largo + .001;
       el.style.visibility = visible ? 'visible' : 'hidden';
       if (!visible) return;
-      var entra = i === 0 ? 1 : suav((rel + FUNDE) / FUNDE), sale = i === capas.length - 1 ? 0 : suav((rel - (1 - FUNDE)) / FUNDE);
-      el.style.opacity = entra.toFixed(3);
-      el.style.transform = 'scale(' + (1 + .14 * (1 - entra) + .05 * lim(rel) + .42 * sale * sale).toFixed(4) + ')';
-      cines[i].t = cines[i].dur * lim((rel + FUNDE * .5) / (1 + FUNDE * .5));
+      el.style.opacity = (i === 0 ? 1 : suav((rel + FUNDE) / FUNDE)).toFixed(3);
+      /* en las paradas la cámara sigue acercándose apenas, para que la imagen no quede congelada */
+      el.style.transform = cines[i].el ? '' : 'scale(' + (1 + .035 * lim(rel / largo)).toFixed(4) + ')';
+      cines[i].t = cines[i].dur * lim(rel / largo);
     });
-    sombra.style.opacity = (.22 * suav((x - 2) / .3) + .2 * suav((x - 4) / .3)).toFixed(3);
-    var viva = -1;
+    var viva = -1, vela = 0;
     planos.forEach(function (el, n) {
-      var d = x - 4 - n, entra = suav((d + .1) / .22), sale = n === planos.length - 1 ? 0 : lim((d - .86) / .12), op = entra * (1 - sale);
+      var d = x - PARADA[n], entra = suav((d + .04) / .2), sale = lim((d - .84) / .12), op = entra * (1 - sale);
+      vela = Math.max(vela, op);
       el.style.opacity = op.toFixed(3);
       el.style.visibility = op > .01 ? 'visible' : 'hidden';
       el.classList.toggle('viva', op > .6);
       if (op > .6) viva = n;
       var s = escala * (.92 + .08 * entra + .04 * sale);
-      el.style.transform = 'translateY(' + ((1 - entra) * 60 - sale * 40).toFixed(1) + 'px) ' + (movil ? '' : 'rotateY(' + (-7 * (1 - entra)).toFixed(2) + 'deg) ') + 'scale(' + s.toFixed(4) + ')';
+      el.style.transform = 'translateY(' + ((1 - entra) * 60 - sale * 40).toFixed(1) + 'px) rotateY(' + (-7 * (1 - entra)).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
     });
+    sombra.style.opacity = (.3 * vela).toFixed(3);
     if (viva !== demoViva) { if (demoViva >= 0) DEMOS[demoViva].salir(); demoViva = viva; if (viva >= 0) DEMOS[viva].entrar(); }
-    var pie = k === 0 ? (q < .6 ? 0 : -1) : (q > .06 && (q < .76 || k === NP - 1) ? k : -1);
+    var pie = k === 0 ? (q < .55 ? 0 : -1) : k === NP - 1 ? (q > .5 ? k : -1) : (q > .1 && q < .8 ? k : -1);
     pies.forEach(function (el, n) { el.classList.toggle('on', n === pie); });
-    var acto = Math.min(k, NF - 1);
+    var acto = ACTO[k];
     if (acto !== actoVisto) {
       actoVisto = acto;
       marcas.forEach(function (m, n) { m.classList.toggle('on', n === acto); });
       cuenta.textContent = '0' + (acto + 1) + ' / 0' + NF;
-      nota.classList.toggle('on', acto === NF - 1);
     }
+    nota.classList.toggle('on', viva >= 0);
     riel.style.setProperty('--p', (x / NP).toFixed(3));
   }
   /* El desplazamiento fija la meta; el escenario la alcanza suavemente en cada cuadro */
@@ -1115,7 +1203,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     var r = rec.getBoundingClientRect(), total = r.height - esc.offsetHeight;
     xObj = lim(-r.top / total) * NP;
     var medio = window.innerHeight * .5, donde = '';
-    if (r.bottom > medio) donde = xObj >= 4 ? 'construido' : '';
+    if (r.bottom > medio) donde = xObj >= 3 ? 'construido' : '';
     else ['servicios', 'proceso', 'comprar'].forEach(function (s) { if (id(s).getBoundingClientRect().top < medio) donde = s; });
     if (id('contacto').getBoundingClientRect().top < medio) donde = '';
     enlaces.forEach(function (a) { a.classList.toggle('aqui', a.getAttribute('href') === '#' + donde); });
@@ -1129,10 +1217,10 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
     ticAntes = ahora;
     if (movil) { if (d !== 0) { xAct = xObj; pintar(xAct); } }
     else if (xAct < 0 || quieto || Math.abs(d) > 1.6) { xAct = xObj; pintar(xAct); }
-    else if (Math.abs(d) > .0006) { xAct += d * (1 - Math.exp(-dt / 90)); pintar(xAct); }
+    else if (Math.abs(d) > .0006) { xAct += d * (1 - Math.exp(-dt / 150)); pintar(xAct); }
     else if (d !== 0) { xAct = xObj; pintar(xAct); }
     if (repro) cines.forEach(pasoRepro);
-    else cines.forEach(function (c, i) { var rel = xAct - i; if (rel > -FUNDE - .05 && rel < 1.05) pasoCine(c); });
+    else cines.forEach(function (c, i) { var rel = xAct - TRAMO[i][0]; if (rel > -FUNDE - .05 && rel < TRAMO[i][1] + .05) pasoCine(c); });
   }
   function cuadro() { ultimoCuadro = performance.now(); tic(); requestAnimationFrame(cuadro); }
 
@@ -1178,7 +1266,7 @@ form small{font-size:12.5px;color:rgba(11,29,58,.7)}
 
   window.addEventListener('scroll', alDesplazar, { passive: true });
   window.addEventListener('resize', function () { medirPlano(); if (apilado) medirPila(); if (window.innerWidth !== anchoAntes) { anchoAntes = window.innerWidth; xAct = -1; } alDesplazar(); });
-  medirPlano(); if (movil) apilar(); alDesplazar(); tic();
+  medirPlano(); alDesplazar(); tic();
   requestAnimationFrame(cuadro); setInterval(function () { if (performance.now() - ultimoCuadro > 300) tic(); }, 120);
   if (document.readyState === 'complete') cargarCine(); else window.addEventListener('load', cargarCine);
 })();
